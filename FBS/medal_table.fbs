@@ -138,6 +138,8 @@ table clz_Torappu_MedalPerData {
     medalId: string; 
     medalName: string; 
     medalType: string; 
+    medalSubType: string; 
+    linkId: string; 
     slotId: int; 
     preMedalIdList: [string]; 
     rarity: enum__Torappu_MedalRarity; 
@@ -153,21 +155,41 @@ table clz_Torappu_MedalPerData {
     isHidden: bool; 
 }
 
+table clz_Torappu_MedalSubTypeData {
+    medalSubType: string; 
+    sortId: int; 
+    medalSubTypeName: string; 
+    medalParentType: string; 
+    medalIds: [string]; 
+}
+
+enum enum__Torappu_MedalGroupType : int {
+    NONE = 0,
+    ALL = 1,
+    PERIOD_GROUP = 2,
+    EPISODES_GROUP = 3,
+    LONG_TERM_GROUP = 4,
+    ACTIVITY_GROUP = 5,
+}
+
 table clz_Torappu_MedalGroupData {
     groupId: string; 
     groupName: string; 
     groupDesc: string; 
+    groupType: enum__Torappu_MedalGroupType; 
     medalId: [string]; 
     sortId: int; 
     groupBackColor: string; 
     groupGetTime: long; 
     sharedExpireTimes: [clz_Torappu_MedalExpireTime]; 
+    linkedActIds: [string]; 
 }
 
 table clz_Torappu_MedalTypeData {
     medalGroupId: string; 
     sortId: int; 
     medalName: string; 
+    subTypeDatas: [clz_Torappu_MedalSubTypeData]; 
     groupData: [clz_Torappu_MedalGroupData]; 
 }
 
@@ -176,9 +198,37 @@ table dict__string__clz_Torappu_MedalTypeData {
     value: clz_Torappu_MedalTypeData;
 }
 
+table clz_Torappu_MedalLinkData {
+    linkId: string; 
+    medalIds: [string]; 
+}
+
+table dict__string__clz_Torappu_MedalLinkData {
+    key: string(key);
+    value: clz_Torappu_MedalLinkData;
+}
+
+table clz_Torappu_MedalGroupTypeData {
+    groupType: enum__Torappu_MedalGroupType; 
+    groupTypeName: string; 
+    sortId: int; 
+}
+
+table dict__int__clz_Torappu_MedalGroupTypeData {
+    key: int(key);
+    value: clz_Torappu_MedalGroupTypeData;
+}
+
+table clz_Torappu_MedalConstData {
+    medalRemakeCountDownTime: int; 
+}
+
 table clz_Torappu_MedalData {
     medalList: [clz_Torappu_MedalPerData]; 
     medalTypeData: [dict__string__clz_Torappu_MedalTypeData]; 
+    medalLinkData: [dict__string__clz_Torappu_MedalLinkData]; 
+    medalGroupTypeData: [dict__int__clz_Torappu_MedalGroupTypeData]; 
+    constData: clz_Torappu_MedalConstData; 
 }
 
 root_type clz_Torappu_MedalData;

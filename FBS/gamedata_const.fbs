@@ -271,6 +271,7 @@ table clz_Torappu_GameDataConsts {
     announceWebBusType: string; 
     videoPlayerWebBusType: string; 
     gachaLogBusType: string; 
+    communicationChannelBusType: string; 
     defaultMinMultipleBattleTimes: int; 
     defaultMaxMultipleBattleTimes: int; 
     multipleActionOpen: bool; 
@@ -288,6 +289,8 @@ table clz_Torappu_GameDataConsts {
     avgReaderModeDefaultSetting: clz_Torappu_GameDataConsts_AVGReaderModeDefaultSetting; 
     friendAddUidLimit: int; 
     friendUrlFormat: string; 
+    friendNameCardShowMedalGroupCountLimit: int; 
+    medalRemakeRedPointTs: long; 
 }
 
 root_type clz_Torappu_GameDataConsts;

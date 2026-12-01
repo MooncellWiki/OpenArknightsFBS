@@ -256,6 +256,7 @@ table clz_Torappu_AttributesData {
     attractImmune: bool; 
     teleportImmune: bool; 
     groundBoundImmune: bool; 
+    isolateImmune: bool; 
 }
 
 enum enum__Torappu_SourceApplyWay : int {
@@ -371,6 +372,7 @@ table clz_Torappu_EnemyDatabase_AttributesData {
     attractImmune: clz_Torappu_Undefinable_1_System_Boolean_; 
     teleportImmune: clz_Torappu_Undefinable_1_System_Boolean_; 
     groundBoundImmune: clz_Torappu_Undefinable_1_System_Boolean_; 
+    isolateImmune: clz_Torappu_Undefinable_1_System_Boolean_; 
 }
 
 table clz_Torappu_Undefinable_1_Torappu_SourceApplyWay_ {
