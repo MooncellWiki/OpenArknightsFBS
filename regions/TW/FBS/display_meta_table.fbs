@@ -1,0 +1,949 @@
+// This file is auto-generated, see https://github.com/MooncellWiki/OpenArknightsFBS for details.
+enum enum__Torappu_PlayerAvatarGroupType : int {
+    NONE = 0,
+    ASSISTANT = 1,
+    DEFAULT = 2,
+    SPECIAL = 3,
+    ACTIVITY = 4,
+    DYNAMIC = 5,
+}
+
+table clz_Torappu_PlayerAvatarLimitData {
+    avatarId: string;
+    descShowTs: long;
+    descHideTs: long;
+}
+
+table clz_Torappu_PlayerAvatarPerData {
+    avatarId: string;
+    avatarType: enum__Torappu_PlayerAvatarGroupType;
+    avatarDesc: string;
+    isSecret: bool;
+    avatarStartTs: long;
+    avatarLimit: bool;
+    avatarIdSort: int;
+    avatarIdDesc: string;
+    avatarItemName: string;
+    avatarItemDesc: string;
+    avatarItemUsage: string;
+    obtainApproach: string;
+    dynAvatarId: string;
+    limitDatas: [clz_Torappu_PlayerAvatarLimitData];
+}
+
+table clz_Torappu_PlayerAvatarGroupData {
+    avatarType: enum__Torappu_PlayerAvatarGroupType;
+    typeName: string;
+    sortId: int;
+    avatarIdList: [string];
+}
+
+table dict__enum__Torappu_PlayerAvatarGroupType__clz_Torappu_PlayerAvatarGroupData {
+    key: enum__Torappu_PlayerAvatarGroupType(key);
+    value: clz_Torappu_PlayerAvatarGroupData;
+}
+
+table clz_Torappu_AvatarConstData {
+    approachHideText: string;
+}
+
+table clz_Torappu_PlayerAvatarData {
+    defaultAvatarId: string;
+    avatarList: [clz_Torappu_PlayerAvatarPerData];
+    avatarTypeData: [dict__enum__Torappu_PlayerAvatarGroupType__clz_Torappu_PlayerAvatarGroupData];
+    constData: clz_Torappu_AvatarConstData;
+}
+
+enum enum__Torappu_HomeMultiFormChangeRule : int {
+    NONE = 0,
+    TIME = 1,
+}
+
+table clz_Torappu_HomeBackgroundMultiFormData {
+    multiFormBgId: string;
+    sortId: int;
+    bgMusicId: string;
+}
+
+table clz_Torappu_HomeBackgroundSingleData {
+    bgId: string;
+    bgType: string;
+    bgSortId: int;
+    bgStartTime: long;
+    isSecret: bool;
+    bgName: string;
+    bgDes: string;
+    bgUsage: string;
+    isMultiForm: bool;
+    changeRule: enum__Torappu_HomeMultiFormChangeRule;
+    multiFormList: [clz_Torappu_HomeBackgroundMultiFormData];
+    obtainApproach: string;
+    unlockDesList: [string];
+    multiPicId: string;
+}
+
+table clz_Torappu_ArtGalleryItemData {
+    id: string;
+    groupType: string;
+    sortId: int;
+}
+
+table clz_Torappu_ArtGalleryGroupData {
+    type: string;
+    title: string;
+    sortId: int;
+    items: [clz_Torappu_ArtGalleryItemData];
+}
+
+table clz_Torappu_HomeThemeMultiFormData {
+    multiFormTmId: string;
+    sortId: int;
+}
+
+enum enum__Torappu_ItemRarity : int {
+    TIER_1 = 0,
+    TIER_2 = 1,
+    TIER_3 = 2,
+    TIER_4 = 3,
+    TIER_5 = 4,
+    TIER_6 = 5,
+    E_NUM = 6,
+}
+
+table clz_Torappu_HomeThemeDisplayData {
+    id: string;
+    type: string;
+    sortId: int;
+    startTime: long;
+    isSecret: bool;
+    tmName: string;
+    tmDes: string;
+    tmUsage: string;
+    isMultiForm: bool;
+    changeRule: enum__Torappu_HomeMultiFormChangeRule;
+    multiFormList: [clz_Torappu_HomeThemeMultiFormData];
+    obtainApproach: string;
+    unlockDesList: [string];
+    isLimitObtain: bool;
+    hideWhenLimit: bool;
+    rarity: enum__Torappu_ItemRarity;
+    multiPicId: string;
+}
+
+table clz_Torappu_HomeBackgroundLimitInfoData {
+    limitInfoId: string;
+    startTime: long;
+    endTime: long;
+    invalidObtainDesc: string;
+    displayAfterEndTime: bool;
+}
+
+table clz_Torappu_HomeBackgroundLimitData {
+    bgId: string;
+    limitInfos: [clz_Torappu_HomeBackgroundLimitInfoData];
+}
+
+table dict__string__clz_Torappu_HomeBackgroundLimitData {
+    key: string(key);
+    value: clz_Torappu_HomeBackgroundLimitData;
+}
+
+table clz_Torappu_HomeThemeLimitInfoData {
+    startTime: long;
+    endTime: long;
+    invalidObtainDesc: string;
+}
+
+table clz_Torappu_HomeThemeLimitData {
+    id: string;
+    limitInfos: [clz_Torappu_HomeThemeLimitInfoData];
+}
+
+table dict__string__clz_Torappu_HomeThemeLimitData {
+    key: string(key);
+    value: clz_Torappu_HomeThemeLimitData;
+}
+
+table clz_Torappu_HomeMultiFormInfoData {
+    changeRule: enum__Torappu_HomeMultiFormChangeRule;
+    bgDesc: string;
+    tmDesc: string;
+}
+
+table clz_Torappu_HomeMultiFormTimeRuleData {
+    id: string;
+    startHour: int;
+}
+
+table dict__string__list_clz_Torappu_HomeMultiFormTimeRuleData {
+    key: string(key);
+    value: [clz_Torappu_HomeMultiFormTimeRuleData];
+}
+
+table clz_Torappu_HomeBackgroundData {
+    defaultBackgroundId: string;
+    defaultThemeId: string;
+    homeBgDataList: [clz_Torappu_HomeBackgroundSingleData];
+    backgroundGroupDatas: [clz_Torappu_ArtGalleryGroupData];
+    themeList: [clz_Torappu_HomeThemeDisplayData];
+    themeGroupDatas: [clz_Torappu_ArtGalleryGroupData];
+    backgroundLimitData: [dict__string__clz_Torappu_HomeBackgroundLimitData];
+    themeLimitData: [dict__string__clz_Torappu_HomeThemeLimitData];
+    multiFormInfoData: [clz_Torappu_HomeMultiFormInfoData];
+    timeRuleData: [dict__string__list_clz_Torappu_HomeMultiFormTimeRuleData];
+    defaultBgMusicId: string;
+    themeStartTime: long;
+}
+
+enum enum__Torappu_NameCardV2ModuleType : int {
+    NONE = 0,
+    BACKGROUND = 1,
+    ILLUST = 2,
+    COLLECT = 3,
+    AVATAR = 4,
+    REMOVABLE = 5,
+    AVATAR_SIMPLE = 6,
+}
+
+table clz_Torappu_NameCardV2ModuleData {
+    id: string;
+    type: enum__Torappu_NameCardV2ModuleType;
+}
+
+table dict__string__clz_Torappu_NameCardV2ModuleData {
+    key: string(key);
+    value: clz_Torappu_NameCardV2ModuleData;
+}
+
+enum enum__Torappu_NameCardV2ModuleSubType : int {
+    NONE = 0,
+    SIGN = 1,
+    ASSIST = 2,
+    MEDAL = 3,
+    MAINLINE = 4,
+    EQUIPMENT = 5,
+}
+
+table clz_Torappu_NameCardV2RemovableModuleData {
+    sortId: int;
+    subType: enum__Torappu_NameCardV2ModuleSubType;
+    name: string;
+    id: string;
+    type: enum__Torappu_NameCardV2ModuleType;
+}
+
+table dict__string__clz_Torappu_NameCardV2RemovableModuleData {
+    key: string(key);
+    value: clz_Torappu_NameCardV2RemovableModuleData;
+}
+
+enum enum__Torappu_NameCardV2SkinType : int {
+    NONE = 0,
+    BASE = 1,
+    SPECIAL = 2,
+    DYNAMIC = 3,
+}
+
+table clz_Torappu_NameCardV2TimeLimitInfo {
+    limitId: string;
+    id: string;
+    availStartTime: long;
+    availEndTime: long;
+}
+
+table dict__string__clz_Torappu_NameCardV2TimeLimitInfo {
+    key: string(key);
+    value: clz_Torappu_NameCardV2TimeLimitInfo;
+}
+
+table clz_Torappu_NameCardV2SkinData {
+    id: string;
+    name: string;
+    type: enum__Torappu_NameCardV2SkinType;
+    isSecret: bool;
+    sortId: int;
+    isSpTheme: bool;
+    defaultShowDetail: bool;
+    themeName: string;
+    themeEnName: string;
+    skinStartTime: long;
+    skinDesc: string;
+    usageDesc: string;
+    skinApproach: string;
+    unlockConditionCnt: int;
+    unlockDescList: [string];
+    fixedModuleList: [string];
+    rarity: enum__Torappu_ItemRarity;
+    skinTmplCnt: int;
+    canChangeTmpl: bool;
+    isTimeLimit: bool;
+    timeLimitInfoList: [dict__string__clz_Torappu_NameCardV2TimeLimitInfo];
+}
+
+table dict__string__clz_Torappu_NameCardV2SkinData {
+    key: string(key);
+    value: clz_Torappu_NameCardV2SkinData;
+}
+
+table clz_Torappu_NameCardV2Consts {
+    defaultNameCardSkinId: string;
+    canUidHide: bool;
+    removableModuleMaxCount: int;
+    approachHideText: string;
+}
+
+table clz_Torappu_NameCardV2Data {
+    fixedModuleData: [dict__string__clz_Torappu_NameCardV2ModuleData];
+    removableModuleData: [dict__string__clz_Torappu_NameCardV2RemovableModuleData];
+    skinData: [dict__string__clz_Torappu_NameCardV2SkinData];
+    skinGroupDatas: [clz_Torappu_ArtGalleryGroupData];
+    consts: clz_Torappu_NameCardV2Consts;
+}
+
+enum enum__Torappu_MailArchiveItemType : int {
+    NORMAL = 0,
+    BIRTHDAY = 1,
+    OPEN_SERVER = 2,
+}
+
+enum enum__Torappu_ItemType : int {
+    NONE = 0,
+    CHAR = 1,
+    CARD_EXP = 2,
+    MATERIAL = 3,
+    GOLD = 4,
+    EXP_PLAYER = 5,
+    TKT_TRY = 6,
+    TKT_RECRUIT = 7,
+    TKT_INST_FIN = 8,
+    TKT_GACHA = 9,
+    ACTIVITY_COIN = 10,
+    DIAMOND = 11,
+    DIAMOND_SHD = 12,
+    HGG_SHD = 13,
+    LGG_SHD = 14,
+    FURN = 15,
+    AP_GAMEPLAY = 16,
+    AP_BASE = 17,
+    SOCIAL_PT = 18,
+    CHAR_SKIN = 19,
+    TKT_GACHA_10 = 20,
+    TKT_GACHA_PRSV = 21,
+    AP_ITEM = 22,
+    AP_SUPPLY = 23,
+    RENAMING_CARD = 24,
+    RENAMING_CARD_2 = 25,
+    ET_STAGE = 26,
+    ACTIVITY_ITEM = 27,
+    VOUCHER_PICK = 28,
+    VOUCHER_CGACHA = 29,
+    VOUCHER_MGACHA = 30,
+    CRS_SHOP_COIN = 31,
+    CRS_RUNE_COIN = 32,
+    LMTGS_COIN = 33,
+    EPGS_COIN = 34,
+    LIMITED_TKT_GACHA_10 = 35,
+    LIMITED_FREE_GACHA = 36,
+    REP_COIN = 37,
+    ROGUELIKE = 38,
+    LINKAGE_TKT_GACHA_10 = 39,
+    VOUCHER_ELITE_II_4 = 40,
+    VOUCHER_ELITE_II_5 = 41,
+    VOUCHER_ELITE_II_6 = 42,
+    VOUCHER_SKIN = 43,
+    RETRO_COIN = 44,
+    PLAYER_AVATAR = 45,
+    UNI_COLLECTION = 46,
+    VOUCHER_FULL_POTENTIAL = 47,
+    RL_COIN = 48,
+    RETURN_CREDIT = 49,
+    MEDAL = 50,
+    CHARM = 51,
+    HOME_BACKGROUND = 52,
+    EXTERMINATION_AGENT = 53,
+    OPTIONAL_VOUCHER_PICK = 54,
+    ACT_CART_COMPONENT = 55,
+    VOUCHER_LEVELMAX_6 = 56,
+    VOUCHER_LEVELMAX_5 = 57,
+    VOUCHER_LEVELMAX_4 = 58,
+    VOUCHER_SKILL_SPECIALLEVELMAX_6 = 59,
+    VOUCHER_SKILL_SPECIALLEVELMAX_5 = 60,
+    VOUCHER_SKILL_SPECIALLEVELMAX_4 = 61,
+    ACTIVITY_POTENTIAL = 62,
+    ITEM_PACK = 63,
+    SANDBOX = 64,
+    FAVOR_ADD_ITEM = 65,
+    CLASSIC_SHD = 66,
+    CLASSIC_TKT_GACHA = 67,
+    CLASSIC_TKT_GACHA_10 = 68,
+    LIMITED_BUFF = 69,
+    CLASSIC_FES_PICK_TIER_5 = 70,
+    CLASSIC_FES_PICK_TIER_6 = 71,
+    RETURN_PROGRESS = 72,
+    NEW_PROGRESS = 73,
+    MCARD_VOUCHER = 74,
+    MATERIAL_ISSUE_VOUCHER = 75,
+    CRS_SHOP_COIN_V2 = 76,
+    HOME_THEME = 77,
+    SANDBOX_PERM = 78,
+    SANDBOX_TOKEN = 79,
+    TEMPLATE_TRAP = 80,
+    NAME_CARD_SKIN = 81,
+    EMOTICON_SET = 82,
+    EXCLUSIVE_TKT_GACHA = 83,
+    EXCLUSIVE_TKT_GACHA_10 = 84,
+    SO_CHAR_EXP = 85,
+    GIFTPACKAGE_TKT = 86,
+    VOUCHER_SKIN_V2 = 87,
+    RANDOM_VOUCHER_SKIN = 88,
+    ACT1VHALFIDLE_ITEM = 89,
+    PLOT_ITEM = 90,
+    MAGAZINE_LEAF = 91,
+    STICKER = 92,
+}
+
+table clz_Torappu_ItemBundle {
+    id: string;
+    count: int;
+    type: enum__Torappu_ItemType;
+}
+
+table clz_Torappu_MailArchiveItemData {
+    id: string;
+    type: enum__Torappu_MailArchiveItemType;
+    sortId: int;
+    displayReceiveTs: long;
+    year: int;
+    dateDelta: int;
+    senderId: string;
+    title: string;
+    content: string;
+    rewardList: [clz_Torappu_ItemBundle];
+}
+
+table dict__string__clz_Torappu_MailArchiveItemData {
+    key: string(key);
+    value: clz_Torappu_MailArchiveItemData;
+}
+
+table clz_Torappu_MailArchiveConstData {
+    funcOpenTs: long;
+}
+
+table clz_Torappu_MailArchiveData {
+    mailArchiveInfoDict: [dict__string__clz_Torappu_MailArchiveItemData];
+    constData: clz_Torappu_MailArchiveConstData;
+}
+
+table clz_Torappu_MailSenderSingleInfo {
+    senderId: string;
+    senderName: string;
+    avatarId: string;
+}
+
+table dict__string__clz_Torappu_MailSenderSingleInfo {
+    key: string(key);
+    value: clz_Torappu_MailSenderSingleInfo;
+}
+
+table clz_Torappu_MailSenderData {
+    senderDict: [dict__string__clz_Torappu_MailSenderSingleInfo];
+}
+
+enum enum__Torappu_EmojiSceneType : int {
+    NONE = 0,
+    ACTMULTIV3_ROOM = 1,
+    ACTMULTIV3_PICK = 2,
+    ACTMULTIV3_BATTLE = 3,
+    ENEMYDUEL_BATTLE = 4,
+    AUTOCHESS_ROOM = 5,
+    AUTOCHESS_BATTLE = 6,
+}
+
+table clz_Torappu_EmoticonData_EmojiData {
+    id: string;
+    type: enum__Torappu_EmojiSceneType;
+    sortId: int;
+    picId: string;
+    desc: string;
+}
+
+table dict__string__clz_Torappu_EmoticonData_EmojiData {
+    key: string(key);
+    value: clz_Torappu_EmoticonData_EmojiData;
+}
+
+table dict__string__list_string {
+    key: string(key);
+    value: [string];
+}
+
+table clz_Torappu_EmoticonData {
+    emojiDataDict: [dict__string__clz_Torappu_EmoticonData_EmojiData];
+    emoticonThemeDataDict: [dict__string__list_string];
+}
+
+table clz_Torappu_StoryVariantData {
+    plotTaskId: string;
+    spStoryId: string;
+    storyId: string;
+    priority: int;
+    startTime: long;
+    endTime: long;
+    template: string;
+    param: [string];
+}
+
+table dict__string__clz_Torappu_StoryVariantData {
+    key: string(key);
+    value: clz_Torappu_StoryVariantData;
+}
+
+enum enum__Torappu_UIGuideTarget : int {
+    NONE = 0,
+    BUILDING_CONTROL = 1,
+    BUILDING_DORM = 2,
+    BUILDING_HIRE = 3,
+    BUILDING_MANUFACT = 4,
+    BUILDING_MEETING = 5,
+    BUILDING_TRADING = 6,
+    CHAR_INFO = 7,
+    FRIEND = 8,
+    RECRUIT = 9,
+    SHOP = 10,
+    SQUAD_NORMAL = 11,
+    SQUAD_BATTLE = 12,
+    STAGE_MAINLINE = 13,
+    BUILDING_POWER = 14,
+    MISSION = 15,
+    CHAR_SKILL_SELECT = 16,
+    BUILDING_WORKSHOP = 17,
+    STAGE_CAMPAIGN = 18,
+    CHAR_EVOLVE = 19,
+    HANDBOOK = 20,
+    BUILDING_FURN_SHOP = 21,
+    BUILDING_TRAINING = 22,
+    STAGE_ACTIVITY = 23,
+    CRISIS_STAGE = 24,
+    ROGUELIKE_CHARSELECT = 25,
+    ROGUELIKE_BP = 26,
+    CLIMB_TOWER_ENTRY = 27,
+    CLIMB_TOWER_LAYER = 28,
+    ROGUELIKE_DUNGEON = 31,
+    RL03_TOTEM = 32,
+    GROCERY = 33,
+    TUNING = 34,
+    CRISIS_V2 = 35,
+    MISSION_ARCHIVE = 36,
+    FIFTH_ANNIV_EXPLORE = 37,
+    CARVING = 38,
+    VEC_BREAK = 39,
+    FIREWORK = 40,
+    BUILDING_STATION_MANAGE = 41,
+    ACT_MULTI_V3 = 42,
+    ENEMY_DUEL = 43,
+    VEC_BREAK_V2 = 44,
+    GUN_TASK = 45,
+    SPECIAL_OPERATOR = 46,
+    INFORMANT = 47,
+    ACT1VHALFIDLE = 48,
+    MONOPOLY = 49,
+    AUTO_CHESS = 50,
+    ART_GALLERY = 51,
+    ART_MAGAZINE = 52,
+    ACT_FOOTBALL = 53,
+}
+
+table clz_Torappu_GuidebookConfigData {
+    configId: string;
+    sortId: int;
+    pageIdList: [string];
+}
+
+table clz_Torappu_GuidebookGroupData {
+    groupId: string;
+    guideTarget: enum__Torappu_UIGuideTarget;
+    subSignal: string;
+    configList: [clz_Torappu_GuidebookConfigData];
+}
+
+table dict__string__clz_Torappu_GuidebookGroupData {
+    key: string(key);
+    value: clz_Torappu_GuidebookGroupData;
+}
+
+enum enum__Torappu_KeyCodeType : int {
+    KEYBOARD = 0,
+    MOUSE = 1,
+}
+
+table clz_Torappu_KeyItem {
+    keyId: string;
+    keyName: string;
+    useIcon: bool;
+    keyCodeType: enum__Torappu_KeyCodeType;
+    keyCodes: [int];
+    canBeSetted: bool;
+}
+
+table dict__string__clz_Torappu_KeyItem {
+    key: string(key);
+    value: clz_Torappu_KeyItem;
+}
+
+enum enum__Torappu_KeySettingGroup : int {
+    BATTLE = 0,
+    NORMAL = 1,
+}
+
+enum enum__Torappu_KeyEffectGroup : int {
+    BATTLE = 0,
+    OUT_BATTLE = 1,
+    ALL = 2,
+}
+
+enum enum__Torappu_ActivityType : int {
+    DEFAULT = 0,
+    MISSION_ONLY = 1,
+    CHECKIN_ONLY = 2,
+    CHECKIN_ALL_PLAYER = 3,
+    TYPE_ACT3D0 = 4,
+    TYPE_ACT4D0 = 5,
+    TYPE_ACT5D0 = 6,
+    TYPE_ACT5D1 = 7,
+    COLLECTION = 8,
+    AVG_ONLY = 9,
+    TYPE_ACT9D0 = 10,
+    TYPE_ACT12SIDE = 11,
+    TYPE_ACT13SIDE = 12,
+    TYPE_ACT17SIDE = 13,
+    LOGIN_ONLY = 14,
+    MINISTORY = 15,
+    ROGUELIKE = 16,
+    PRAY_ONLY = 17,
+    MULTIPLAY = 18,
+    MULTIPLAY_VERIFY2 = 19,
+    TYPE_ACT17D7 = 20,
+    GRID_GACHA = 21,
+    GRID_GACHA_V2 = 22,
+    INTERLOCK = 23,
+    APRIL_FOOL = 24,
+    BOSS_RUSH = 25,
+    TYPE_ACT20SIDE = 26,
+    FLOAT_PARADE = 27,
+    TYPE_ACT21SIDE = 28,
+    MAIN_BUFF = 29,
+    TYPE_ACT24SIDE = 30,
+    FLIP_ONLY = 31,
+    TYPE_ACT25SIDE = 32,
+    CHECKIN_VS = 33,
+    SWITCH_ONLY = 34,
+    TYPE_ACT27SIDE = 35,
+    UNIQUE_ONLY = 36,
+    MAINLINE_BP = 37,
+    TYPE_ACT42D0 = 38,
+    TYPE_ACT29SIDE = 39,
+    BLESS_ONLY = 40,
+    CHECKIN_ACCESS = 41,
+    YEAR_5_GENERAL = 42,
+    TYPE_ACT35SIDE = 43,
+    VEC_BREAK = 44,
+    TYPE_ACT36SIDE = 45,
+    TYPE_ACT38SIDE = 46,
+    AUTOCHESS_VERIFY1 = 47,
+    CHECKIN_VIDEO = 48,
+    ARCADE = 49,
+    MULTIPLAY_V3 = 50,
+    TYPE_MAINSS = 51,
+    ENEMY_DUEL = 52,
+    VEC_BREAK_V2 = 53,
+    TYPE_ACT42SIDE = 54,
+    TYPE_ACT44SIDE = 55,
+    HALFIDLE_VERIFY1 = 56,
+    TYPE_ACT45SIDE = 57,
+    TEAM_QUEST = 58,
+    RECRUIT_ONLY = 59,
+    TYPE_ACT46SIDE = 60,
+    AUTOCHESS_SEASON = 61,
+    ACT_FOOTBALL = 62,
+    ENUM = 63,
+}
+
+table clz_Torappu_KeySettingItemData {
+    funcId: string;
+    funcName: string;
+    canBeSet: bool;
+    defaultKeyId: string;
+    sortId: int;
+}
+
+table clz_Torappu_KeySettingGroupData {
+    groupId: string;
+    name: string;
+    funcType: enum__Torappu_KeySettingGroup;
+    keyEffectGroup: enum__Torappu_KeyEffectGroup;
+    isHidden: bool;
+    relatedActType: enum__Torappu_ActivityType;
+    gameModeTag: string;
+    sortId: int;
+    startTs: long;
+    itemList: [clz_Torappu_KeySettingItemData];
+}
+
+table dict__string__clz_Torappu_KeySettingGroupData {
+    key: string(key);
+    value: clz_Torappu_KeySettingGroupData;
+}
+
+table clz_Torappu_PCKeyConstData {
+    cannotSetKeyNotice: string;
+    resetKeyNotice: string;
+}
+
+table clz_Torappu_PCKeyData {
+    keyList: [dict__string__clz_Torappu_KeyItem];
+    keySettingData: [dict__string__clz_Torappu_KeySettingGroupData];
+    constData: clz_Torappu_PCKeyConstData;
+}
+
+table clz_Torappu_ResolutionSettingItemData {
+    sortId: int;
+    resolutionWidth: int;
+    resolutionHeight: int;
+    resolutionText: string;
+    isFullScreen: bool;
+    isBorderless: bool;
+}
+
+enum enum__Torappu_CollectType : int {
+    ALL = 0,
+    ROGUE = 1,
+    SANDBOX = 2,
+}
+
+table clz_Torappu_ArtGalleryCollectItemData {
+    itemId: string;
+    itemType: enum__Torappu_ItemType;
+    collectionSetId: string;
+    sortId: int;
+}
+
+table clz_Torappu_ArtGalleryCollectSetMissionData {
+    missionId: string;
+    requireItemCount: int;
+    rewardList: [clz_Torappu_ItemBundle];
+}
+
+table dict__string__clz_Torappu_ArtGalleryCollectSetMissionData {
+    key: string(key);
+    value: clz_Torappu_ArtGalleryCollectSetMissionData;
+}
+
+table clz_Torappu_ArtGalleryCollectSetData {
+    setId: string;
+    setName: string;
+    setType: enum__Torappu_CollectType;
+    sortId: int;
+    startTime: long;
+    completeTime: long;
+    items: [clz_Torappu_ArtGalleryCollectItemData];
+    displayMaxCount: int;
+    missionList: [dict__string__clz_Torappu_ArtGalleryCollectSetMissionData];
+}
+
+table dict__string__clz_Torappu_ArtGalleryCollectSetData {
+    key: string(key);
+    value: clz_Torappu_ArtGalleryCollectSetData;
+}
+
+table clz_Torappu_ArtGalleryCollectTypeData {
+    setType: enum__Torappu_CollectType;
+    typeName: string;
+    typeEngNameFilterPic: string;
+    typeEngNamePic: string;
+    typeFilterSelectIcon: string;
+    typeFilterUnselectIcon: string;
+    setIdList: [string];
+    sortId: int;
+}
+
+table dict__string__clz_Torappu_ArtGalleryCollectTypeData {
+    key: string(key);
+    value: clz_Torappu_ArtGalleryCollectTypeData;
+}
+
+table clz_Torappu_ArtGalleryCollectConstData {
+    collectTypeFilterAll: string;
+    collectTypeFilterAllUnselect: string;
+}
+
+table clz_Torappu_ArtGalleryCollectData {
+    collectionSets: [dict__string__clz_Torappu_ArtGalleryCollectSetData];
+    collectionTypes: [dict__string__clz_Torappu_ArtGalleryCollectTypeData];
+    constData: clz_Torappu_ArtGalleryCollectConstData;
+}
+
+enum enum__Torappu_MagazineLeafType : int {
+    DEFAULT = 0,
+    ROGUE = 1,
+    SANDBOX = 2,
+    AMIYA = 3,
+}
+
+table clz_UnityEngine_Vector2 {
+    x: float;
+    y: float;
+}
+
+table dict__string__int {
+    key: string(key);
+    value: int;
+}
+
+table clz_Torappu_MagazineLeafItemData {
+    leafId: string;
+    leafType: enum__Torappu_MagazineLeafType;
+    sortId: int;
+    startTime: long;
+    name: string;
+    desc: string;
+    usage: string;
+    approach: string;
+    rarity: enum__Torappu_ItemRarity;
+    templateId: string;
+    templateStartTime: long;
+    templateColor: string;
+    skinDefaultPos: clz_UnityEngine_Vector2;
+    skinDefaultScale: float;
+    leafDecorMaxNumMap: [dict__string__int];
+}
+
+table dict__string__clz_Torappu_MagazineLeafItemData {
+    key: string(key);
+    value: clz_Torappu_MagazineLeafItemData;
+}
+
+table clz_Torappu_MagazineLeafDecorTypeData {
+    minScale: float;
+    maxScale: float;
+    defaultScale: float;
+    engName: string;
+    smallIconId: string;
+    bigIconId: string;
+    templateUseCardPosBias: clz_UnityEngine_Vector2;
+    templateUseCardScale: float;
+}
+
+table dict__string__clz_Torappu_MagazineLeafDecorTypeData {
+    key: string(key);
+    value: clz_Torappu_MagazineLeafDecorTypeData;
+}
+
+table clz_Torappu_MagazineLeafTypeData {
+    engName: string;
+    typeIconId: string;
+}
+
+table dict__string__clz_Torappu_MagazineLeafTypeData {
+    key: string(key);
+    value: clz_Torappu_MagazineLeafTypeData;
+}
+
+table clz_Torappu_ArtMagazineLeafElementData {
+    id: string;
+    type: enum__Torappu_ItemType;
+    sub: int;
+    pos: [float];
+    scale: float;
+}
+
+table clz_Torappu_ArtMagazineLeafData {
+    leafId: string;
+    decorList: [clz_Torappu_ArtMagazineLeafElementData];
+    charSkin: clz_Torappu_ArtMagazineLeafElementData;
+}
+
+table dict__string__clz_Torappu_ArtMagazineLeafData {
+    key: string(key);
+    value: clz_Torappu_ArtMagazineLeafData;
+}
+
+table clz_Torappu_MagazineLeafConst {
+    sysUnlockRewards: [clz_Torappu_ItemBundle];
+    leafDisplayMaxNum: int;
+    skinDefaultGainTime: long;
+    defaultLeafId: string;
+}
+
+table dict__string__list_dict__string__int {
+    key: string(key);
+    value: [dict__string__int];
+}
+
+table clz_Torappu_MagazineLeafData {
+    leafMap: [dict__string__clz_Torappu_MagazineLeafItemData];
+    leafDecorTypeMap: [dict__string__clz_Torappu_MagazineLeafDecorTypeData];
+    leafTypeMap: [dict__string__clz_Torappu_MagazineLeafTypeData];
+    leafTemplateMap: [dict__string__clz_Torappu_ArtMagazineLeafData];
+    constData: clz_Torappu_MagazineLeafConst;
+    blackListInDiy: [dict__string__list_dict__string__int];
+}
+
+enum enum__Torappu_StickerType : int {
+    DEFAULT = 0,
+    ROGUE = 1,
+    SANDBOX = 2,
+    AMIYA = 3,
+}
+
+table clz_Torappu_StickerItemData {
+    id: string;
+    name: string;
+    stickerType: enum__Torappu_StickerType;
+    sortId: int;
+    desc: string;
+    usage: string;
+    approach: string;
+    rarity: enum__Torappu_ItemRarity;
+}
+
+table dict__string__clz_Torappu_StickerItemData {
+    key: string(key);
+    value: clz_Torappu_StickerItemData;
+}
+
+table clz_Torappu_StickerData {
+    stickerMap: [dict__string__clz_Torappu_StickerItemData];
+}
+
+table clz_Torappu_AVGDialogPresetData {
+    id: int;
+    name: string;
+    nameFontSize: int;
+    messageFontSize: int;
+    messageMinHeight: float;
+}
+
+table clz_Torappu_AVGDialogSettingData {
+    defaultPresetId: int;
+    presetList: [clz_Torappu_AVGDialogPresetData];
+}
+
+table clz_Torappu_DisplayMetaData {
+    playerAvatarData: clz_Torappu_PlayerAvatarData;
+    homeBackgroundData: clz_Torappu_HomeBackgroundData;
+    nameCardV2Data: clz_Torappu_NameCardV2Data;
+    mailArchiveData: clz_Torappu_MailArchiveData;
+    mailSenderData: clz_Torappu_MailSenderData;
+    emoticonData: clz_Torappu_EmoticonData;
+    storyVariantData: [dict__string__clz_Torappu_StoryVariantData];
+    guidebookGroupDatas: [dict__string__clz_Torappu_GuidebookGroupData];
+    pcKeyData: clz_Torappu_PCKeyData;
+    resolutionSettingList: [clz_Torappu_ResolutionSettingItemData];
+    artGalleryCollectData: clz_Torappu_ArtGalleryCollectData;
+    magazineLeafData: clz_Torappu_MagazineLeafData;
+    stickerData: clz_Torappu_StickerData;
+    avgDialogSettingData: clz_Torappu_AVGDialogSettingData;
+}
+
+root_type clz_Torappu_DisplayMetaData;

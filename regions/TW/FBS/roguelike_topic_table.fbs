@@ -1,0 +1,3135 @@
+// This file is auto-generated, see https://github.com/MooncellWiki/OpenArknightsFBS for details.
+table clz_Torappu_RoguelikeTopicBasicData_HomeEntryDisplayData {
+    topicId: string;
+    displayId: string;
+    startTs: long;
+    endTs: long;
+}
+
+enum enum__Torappu_RoguelikeModuleType : int {
+    NONE = 0,
+    SANCHECK = 1,
+    DICE = 2,
+    CHAOS = 3,
+    TOTEMBUFF = 4,
+    VISION = 5,
+    FRAGMENT = 6,
+    DISASTER = 7,
+    NODE_UPGRADE = 8,
+    COPPER = 9,
+    WRATH = 10,
+    CANDLE = 11,
+    SKY = 12,
+}
+
+enum enum__Torappu_RoguelikeMonthChatTrigType : int {
+    NONE = 0,
+    TRANSITING = 1,
+    DUNGEON = 2,
+}
+
+table clz_Torappu_RoguelikeTopicConfig {
+    loadCharCardPlugin: bool;
+    webBusType: string;
+    monthChatTrigType: enum__Torappu_RoguelikeMonthChatTrigType;
+    loadRewardHpDecoPlugin: bool;
+    loadRewardExtraInfoPlugin: bool;
+}
+
+table clz_Torappu_RoguelikeTopicBasicData {
+    id: string;
+    name: string;
+    startTime: long;
+    disappearTimeOnMainScreen: long;
+    sort: int;
+    showMedalId: string;
+    medalGroupId: string;
+    fullStoredTime: long;
+    lineText: string;
+    homeEntryDisplayData: [clz_Torappu_RoguelikeTopicBasicData_HomeEntryDisplayData];
+    moduleTypes: [enum__Torappu_RoguelikeModuleType];
+    config: clz_Torappu_RoguelikeTopicConfig;
+}
+
+table dict__string__clz_Torappu_RoguelikeTopicBasicData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeTopicBasicData;
+}
+
+enum enum__Torappu_RoguelikeCharState : int {
+    NORMAL = 0,
+    UPGRADE = 1,
+    UPGRADE_BUFF = 2,
+    UPGRADE_BONUS = 3,
+    FREE = 4,
+    ASSIST = 5,
+    THIRD = 6,
+    MONTHLY = 7,
+    THIRD_LOW = 8,
+}
+
+table clz_Torappu_RoguelikeTopicConst_PredefinedChar {
+    charId: string;
+    canBeFree: bool;
+    uniEquipId: string;
+    recruitType: enum__Torappu_RoguelikeCharState;
+}
+
+table dict__string__clz_Torappu_RoguelikeTopicConst_PredefinedChar {
+    key: string(key);
+    value: clz_Torappu_RoguelikeTopicConst_PredefinedChar;
+}
+
+table clz_Torappu_RoguelikeTopicConst {
+    milestoneTokenRatio: int;
+    outerBuffTokenRatio: float;
+    relicTokenRatio: int;
+    rogueSystemUnlockStage: string;
+    ordiModeReOpenCoolDown: int;
+    monthModeReOpenCoolDown: int;
+    monthlyTaskUncompletedTime: int;
+    monthlyTaskManualRefreshLimit: int;
+    monthlyTeamUncompletedTime: int;
+    bpPurchaseSystemUnlockTime: long;
+    predefinedChars: [dict__string__clz_Torappu_RoguelikeTopicConst_PredefinedChar];
+}
+
+table clz_Torappu_RoguelikeTopicUpdate {
+    updateId: string;
+    topicUpdateTime: long;
+    topicEndTime: long;
+}
+
+enum enum__Torappu_RoguelikeEnrollType : int {
+    DLC = 0,
+    REVIEW = 1,
+}
+
+table clz_Torappu_RoguelikeTopicEnroll {
+    enrollId: string;
+    enrollTime: long;
+    enrollType: enum__Torappu_RoguelikeEnrollType;
+    enrollNoticeEndTime: long;
+}
+
+table dict__string__clz_Torappu_RoguelikeTopicEnroll {
+    key: string(key);
+    value: clz_Torappu_RoguelikeTopicEnroll;
+}
+
+enum enum__Torappu_ItemType : int {
+    NONE = 0,
+    CHAR = 1,
+    CARD_EXP = 2,
+    MATERIAL = 3,
+    GOLD = 4,
+    EXP_PLAYER = 5,
+    TKT_TRY = 6,
+    TKT_RECRUIT = 7,
+    TKT_INST_FIN = 8,
+    TKT_GACHA = 9,
+    ACTIVITY_COIN = 10,
+    DIAMOND = 11,
+    DIAMOND_SHD = 12,
+    HGG_SHD = 13,
+    LGG_SHD = 14,
+    FURN = 15,
+    AP_GAMEPLAY = 16,
+    AP_BASE = 17,
+    SOCIAL_PT = 18,
+    CHAR_SKIN = 19,
+    TKT_GACHA_10 = 20,
+    TKT_GACHA_PRSV = 21,
+    AP_ITEM = 22,
+    AP_SUPPLY = 23,
+    RENAMING_CARD = 24,
+    RENAMING_CARD_2 = 25,
+    ET_STAGE = 26,
+    ACTIVITY_ITEM = 27,
+    VOUCHER_PICK = 28,
+    VOUCHER_CGACHA = 29,
+    VOUCHER_MGACHA = 30,
+    CRS_SHOP_COIN = 31,
+    CRS_RUNE_COIN = 32,
+    LMTGS_COIN = 33,
+    EPGS_COIN = 34,
+    LIMITED_TKT_GACHA_10 = 35,
+    LIMITED_FREE_GACHA = 36,
+    REP_COIN = 37,
+    ROGUELIKE = 38,
+    LINKAGE_TKT_GACHA_10 = 39,
+    VOUCHER_ELITE_II_4 = 40,
+    VOUCHER_ELITE_II_5 = 41,
+    VOUCHER_ELITE_II_6 = 42,
+    VOUCHER_SKIN = 43,
+    RETRO_COIN = 44,
+    PLAYER_AVATAR = 45,
+    UNI_COLLECTION = 46,
+    VOUCHER_FULL_POTENTIAL = 47,
+    RL_COIN = 48,
+    RETURN_CREDIT = 49,
+    MEDAL = 50,
+    CHARM = 51,
+    HOME_BACKGROUND = 52,
+    EXTERMINATION_AGENT = 53,
+    OPTIONAL_VOUCHER_PICK = 54,
+    ACT_CART_COMPONENT = 55,
+    VOUCHER_LEVELMAX_6 = 56,
+    VOUCHER_LEVELMAX_5 = 57,
+    VOUCHER_LEVELMAX_4 = 58,
+    VOUCHER_SKILL_SPECIALLEVELMAX_6 = 59,
+    VOUCHER_SKILL_SPECIALLEVELMAX_5 = 60,
+    VOUCHER_SKILL_SPECIALLEVELMAX_4 = 61,
+    ACTIVITY_POTENTIAL = 62,
+    ITEM_PACK = 63,
+    SANDBOX = 64,
+    FAVOR_ADD_ITEM = 65,
+    CLASSIC_SHD = 66,
+    CLASSIC_TKT_GACHA = 67,
+    CLASSIC_TKT_GACHA_10 = 68,
+    LIMITED_BUFF = 69,
+    CLASSIC_FES_PICK_TIER_5 = 70,
+    CLASSIC_FES_PICK_TIER_6 = 71,
+    RETURN_PROGRESS = 72,
+    NEW_PROGRESS = 73,
+    MCARD_VOUCHER = 74,
+    MATERIAL_ISSUE_VOUCHER = 75,
+    CRS_SHOP_COIN_V2 = 76,
+    HOME_THEME = 77,
+    SANDBOX_PERM = 78,
+    SANDBOX_TOKEN = 79,
+    TEMPLATE_TRAP = 80,
+    NAME_CARD_SKIN = 81,
+    EMOTICON_SET = 82,
+    EXCLUSIVE_TKT_GACHA = 83,
+    EXCLUSIVE_TKT_GACHA_10 = 84,
+    SO_CHAR_EXP = 85,
+    GIFTPACKAGE_TKT = 86,
+    VOUCHER_SKIN_V2 = 87,
+    RANDOM_VOUCHER_SKIN = 88,
+    ACT1VHALFIDLE_ITEM = 89,
+    PLOT_ITEM = 90,
+    MAGAZINE_LEAF = 91,
+    STICKER = 92,
+}
+
+table clz_Torappu_RoguelikeTopicBP {
+    id: string;
+    level: int;
+    tokenNum: int;
+    nextTokenNum: int;
+    itemID: string;
+    itemType: enum__Torappu_ItemType;
+    itemCount: int;
+    isGoodPrize: bool;
+    isGrandPrize: bool;
+    isReturnDisplay: bool;
+    returnSortId: int;
+}
+
+table clz_Torappu_RoguelikeTopicMilestoneUpdateData {
+    updateTime: long;
+    endTime: long;
+    maxBpLevel: int;
+    maxBpCount: int;
+    maxDisplayBpCount: int;
+}
+
+table clz_Torappu_ItemBundle {
+    id: string;
+    count: int;
+    type: enum__Torappu_ItemType;
+}
+
+table clz_Torappu_RoguelikeTopicBPGrandPrize {
+    grandPrizeDisplayId: string;
+    sortId: int;
+    displayUnlockYear: int;
+    displayUnlockMonth: int;
+    acquireTitle: string;
+    purchaseTitle: string;
+    displayName: string;
+    displayDiscription: string;
+    bpLevelId: string;
+    itemBundle: clz_Torappu_ItemBundle;
+    detailAnnounceTime: string;
+    picIdAftrerUnlock: string;
+}
+
+enum enum__Torappu_RoguelikeGameMonthTaskClass : int {
+    NONE = 0,
+    C = 1,
+    B = 2,
+    A = 3,
+}
+
+table clz_Torappu_RoguelikeTopicMonthMission {
+    id: string;
+    taskName: string;
+    taskClass: enum__Torappu_RoguelikeGameMonthTaskClass;
+    innerClassWeight: int;
+    template: string;
+    paramList: [string];
+    desc: string;
+    tokenRewardNum: int;
+}
+
+table clz_Torappu_RoguelikeTopicMonthSquadTeamChar {
+    teamCharId: string;
+    teamTmplId: string;
+}
+
+table clz_Torappu_RoguelikeTopicMonthSquad {
+    id: string;
+    teamName: string;
+    teamSubName: string;
+    teamFlavorDesc: string;
+    teamDes: string;
+    teamColor: string;
+    teamMonth: string;
+    teamYear: string;
+    teamIndex: string;
+    teamChars: [clz_Torappu_RoguelikeTopicMonthSquadTeamChar];
+    zoneId: string;
+    chatId: string;
+    tokenRewardNum: int;
+    items: [clz_Torappu_ItemBundle];
+    startTime: long;
+    endTime: long;
+    taskDes: string;
+}
+
+table dict__string__clz_Torappu_RoguelikeTopicMonthSquad {
+    key: string(key);
+    value: clz_Torappu_RoguelikeTopicMonthSquad;
+}
+
+table clz_Torappu_RoguelikeTopicChallengeTask {
+    taskId: string;
+    taskDes: string;
+    completionClass: string;
+    completionParams: [string];
+}
+
+table dict__string__clz_Torappu_RoguelikeTopicChallengeTask {
+    key: string(key);
+    value: clz_Torappu_RoguelikeTopicChallengeTask;
+}
+
+table clz_Torappu_RoguelikeTopicChallenge {
+    challengeId: string;
+    sortId: int;
+    challengeName: string;
+    challengeGroup: int;
+    challengeGroupSortId: int;
+    challengeGroupName: string;
+    challengeUnlockDesc: string;
+    challengeUnlockToastDesc: string;
+    challengeDes: string;
+    challengeConditionDes: [string];
+    challengeTasks: [dict__string__clz_Torappu_RoguelikeTopicChallengeTask];
+    defaultTaskId: string;
+    rewards: [clz_Torappu_ItemBundle];
+    challengeStoryId: string;
+}
+
+table dict__string__clz_Torappu_RoguelikeTopicChallenge {
+    key: string(key);
+    value: clz_Torappu_RoguelikeTopicChallenge;
+}
+
+enum enum__Torappu_RoguelikeTopicMode : int {
+    NONE = 0,
+    EASY = 1,
+    NORMAL = 2,
+    HARD = 3,
+    NORML_END = 4,
+    MONTH_TEAM = 5,
+    CHALLENGE = 6,
+}
+
+table clz_Torappu_RoguelikeTopicDifficulty_RuleDescReplacement {
+    enrollId: string;
+    ruleDesc: string;
+}
+
+enum enum__Torappu_RoguelikeTopicDifficultyWarningType : int {
+    NONE = 0,
+    NORMAL = 1,
+    HARD = 2,
+}
+
+table clz_Torappu_RoguelikeTopicDifficulty {
+    modeDifficulty: enum__Torappu_RoguelikeTopicMode;
+    grade: int;
+    name: string;
+    nameImage: string;
+    subName: string;
+    enrollId: string;
+    haveInitialRelicIcon: bool;
+    scoreFactor: float;
+    canUnlockItem: bool;
+    doMonthTask: bool;
+    ruleDesc: string;
+    ruleDescReplacements: [clz_Torappu_RoguelikeTopicDifficulty_RuleDescReplacement];
+    failTitle: string;
+    failImageId: string;
+    failForceDesc: string;
+    sortId: int;
+    equivalentGrade: int;
+    color: string;
+    bpValue: int;
+    bossValue: int;
+    addDesc: string;
+    warningType: enum__Torappu_RoguelikeTopicDifficultyWarningType;
+    unlockText: string;
+    displayIconId: string;
+    hideEndingStory: bool;
+}
+
+enum enum__Torappu_RoguelikeTopicBankRewardType : int {
+    NONE = 0,
+    UNLOCK_ITEM = 1,
+    ADD_SHOP_POS = 2,
+    UNLOCK_WITHDRAW = 3,
+    UNLOCK_SHOP_BATTLE = 4,
+    UNLOCK_SHOP_REFRESH = 5,
+}
+
+table clz_Torappu_RoguelikeTopicBankReward {
+    rewardId: string;
+    unlockGoldCnt: int;
+    rewardType: enum__Torappu_RoguelikeTopicBankRewardType;
+    desc: string;
+}
+
+table clz_Torappu_ActArchiveRelicItemData {
+    relicId: string;
+    relicSortId: int;
+    relicGroupId: int;
+    orderId: string;
+    isSpRelic: bool;
+    enrollId: string;
+}
+
+table dict__string__clz_Torappu_ActArchiveRelicItemData {
+    key: string(key);
+    value: clz_Torappu_ActArchiveRelicItemData;
+}
+
+table clz_Torappu_ActArchiveRelicData {
+    relic: [dict__string__clz_Torappu_ActArchiveRelicItemData];
+}
+
+table clz_Torappu_ActArchiveCapsuleItemData {
+    capsuleId: string;
+    capsuleSortId: int;
+    englishName: string;
+    enrollId: string;
+}
+
+table dict__string__clz_Torappu_ActArchiveCapsuleItemData {
+    key: string(key);
+    value: clz_Torappu_ActArchiveCapsuleItemData;
+}
+
+table clz_Torappu_ActArchiveCapsuleData {
+    capsule: [dict__string__clz_Torappu_ActArchiveCapsuleItemData];
+}
+
+table clz_Torappu_ActArchiveTrapItemData {
+    trapId: string;
+    trapSortId: int;
+    orderId: string;
+    enrollId: string;
+}
+
+table dict__string__clz_Torappu_ActArchiveTrapItemData {
+    key: string(key);
+    value: clz_Torappu_ActArchiveTrapItemData;
+}
+
+table clz_Torappu_ActArchiveTrapData {
+    trap: [dict__string__clz_Torappu_ActArchiveTrapItemData];
+}
+
+table clz_Torappu_ActArchiveChatItemData {
+    floor: int;
+    chatZoneId: string;
+    chatDesc: string;
+    chatStoryId: string;
+}
+
+table clz_Torappu_ActArchiveChatGroupData {
+    sortId: int;
+    chatItemList: [clz_Torappu_ActArchiveChatItemData];
+}
+
+table dict__string__clz_Torappu_ActArchiveChatGroupData {
+    key: string(key);
+    value: clz_Torappu_ActArchiveChatGroupData;
+}
+
+table clz_Torappu_ActArchiveChatData {
+    chat: [dict__string__clz_Torappu_ActArchiveChatGroupData];
+}
+
+table clz_Torappu_ActArchiveEndbookItemData {
+    endBookId: string;
+    sortId: int;
+    enrollId: string;
+    isLast: bool;
+    endbookName: string;
+    unlockDesc: string;
+    textId: string;
+}
+
+table clz_Torappu_ActArchiveEndbookGroupData {
+    endId: string;
+    endingId: string;
+    sortId: int;
+    title: string;
+    cgId: string;
+    backBlurId: string;
+    cardId: string;
+    hasAvg: bool;
+    avgId: string;
+    clientEndbookItemDatas: [clz_Torappu_ActArchiveEndbookItemData];
+}
+
+table dict__string__clz_Torappu_ActArchiveEndbookGroupData {
+    key: string(key);
+    value: clz_Torappu_ActArchiveEndbookGroupData;
+}
+
+table clz_Torappu_ActArchiveEndbookData {
+    endbook: [dict__string__clz_Torappu_ActArchiveEndbookGroupData];
+}
+
+table clz_Torappu_ActArchiveBuffItemData {
+    buffId: string;
+    buffGroupIndex: int;
+    innerSortId: int;
+    name: string;
+    iconId: string;
+    usage: string;
+    desc: string;
+    color: string;
+}
+
+table dict__string__clz_Torappu_ActArchiveBuffItemData {
+    key: string(key);
+    value: clz_Torappu_ActArchiveBuffItemData;
+}
+
+table clz_Torappu_ActArchiveBuffData {
+    buff: [dict__string__clz_Torappu_ActArchiveBuffItemData];
+}
+
+enum enum__Torappu_ActArchiveTotemType : int {
+    LOCATION = 0,
+    EFFECT = 1,
+    AFFIX = 2,
+}
+
+table clz_Torappu_ActArchiveTotemItemData {
+    id: string;
+    type: enum__Torappu_ActArchiveTotemType;
+    enrollConditionId: string;
+    sortId: int;
+}
+
+table dict__string__clz_Torappu_ActArchiveTotemItemData {
+    key: string(key);
+    value: clz_Torappu_ActArchiveTotemItemData;
+}
+
+table clz_Torappu_ActArchiveTotemData {
+    totem: [dict__string__clz_Torappu_ActArchiveTotemItemData];
+}
+
+table clz_Torappu_ActArchiveChaosItemData {
+    id: string;
+    isHidden: bool;
+    enrollId: string;
+    sortId: int;
+}
+
+table dict__string__clz_Torappu_ActArchiveChaosItemData {
+    key: string(key);
+    value: clz_Torappu_ActArchiveChaosItemData;
+}
+
+table clz_Torappu_ActArchiveChaosData {
+    chaos: [dict__string__clz_Torappu_ActArchiveChaosItemData];
+}
+
+table clz_Torappu_ActArchiveFragmentItemData {
+    fragmentId: string;
+    sortId: int;
+    enrollConditionId: string;
+}
+
+table dict__string__clz_Torappu_ActArchiveFragmentItemData {
+    key: string(key);
+    value: clz_Torappu_ActArchiveFragmentItemData;
+}
+
+table clz_Torappu_ActArchiveFragmentData {
+    fragment: [dict__string__clz_Torappu_ActArchiveFragmentItemData];
+}
+
+table clz_Torappu_ActArchiveDisasterItemData {
+    disasterId: string;
+    sortId: int;
+    enrollConditionId: string;
+    picSmallId: string;
+    picBigActiveId: string;
+    picBigInactiveId: string;
+}
+
+table dict__string__clz_Torappu_ActArchiveDisasterItemData {
+    key: string(key);
+    value: clz_Torappu_ActArchiveDisasterItemData;
+}
+
+table clz_Torappu_ActArchiveDisasterData {
+    disasters: [dict__string__clz_Torappu_ActArchiveDisasterItemData];
+}
+
+table clz_Torappu_ActArchiveWrathItemData {
+    wrathId: string;
+    sortId: int;
+    picTitleId: string;
+    picSmallInactiveId: string;
+    picSmallActiveId: string;
+    picBigActiveId: string;
+    picBigInactiveId: string;
+    enrollId: string;
+    isSp: bool;
+}
+
+table dict__string__clz_Torappu_ActArchiveWrathItemData {
+    key: string(key);
+    value: clz_Torappu_ActArchiveWrathItemData;
+}
+
+table clz_Torappu_ActArchiveWrathData {
+    wraths: [dict__string__clz_Torappu_ActArchiveWrathItemData];
+}
+
+enum enum__Torappu_ActArchiveCopperType : int {
+    LUCK = 1,
+    COPPER = 2,
+    GILD = 3,
+    ERR_ZERO = 0,
+}
+
+enum enum__Torappu_RoguelikeCopperType : int {
+    NONE = 0,
+    BLANK = 1,
+    FIGHT = 2,
+    RESOURCE = 3,
+    UNSOUND = 4,
+    TREASURE = 5,
+    SPECIAL = 6,
+}
+
+table clz_Torappu_ActArchiveCopperItemData {
+    id: string;
+    displayCopperId: string;
+    archiveType: enum__Torappu_ActArchiveCopperType;
+    copperType: enum__Torappu_RoguelikeCopperType;
+    sortId: int;
+    enrollId: string;
+    coppersInGroup: [string];
+}
+
+table dict__string__clz_Torappu_ActArchiveCopperItemData {
+    key: string(key);
+    value: clz_Torappu_ActArchiveCopperItemData;
+}
+
+table clz_Torappu_ActArchiveCopperTypeData {
+    copperType: enum__Torappu_RoguelikeCopperType;
+    typeName: string;
+    typeIconId: string;
+}
+
+table dict__string__clz_Torappu_ActArchiveCopperTypeData {
+    key: string(key);
+    value: clz_Torappu_ActArchiveCopperTypeData;
+}
+
+table clz_Torappu_ActArchiveCopperGildData {
+    gildTypeId: string;
+    gildName: string;
+    gildDesc: string;
+}
+
+table dict__string__clz_Torappu_ActArchiveCopperGildData {
+    key: string(key);
+    value: clz_Torappu_ActArchiveCopperGildData;
+}
+
+enum enum__Torappu_RoguelikeCopperLuckyLevel : int {
+    NONE = 0,
+    HIGH = 1,
+    MID = 2,
+    LOW = 3,
+}
+
+table clz_Torappu_ActArchiveCopperLuckyLevelData {
+    luckyLevel: enum__Torappu_RoguelikeCopperLuckyLevel;
+    luckyName: string;
+    luckyDesc: string;
+    luckyUsage: string;
+}
+
+table dict__string__clz_Torappu_ActArchiveCopperLuckyLevelData {
+    key: string(key);
+    value: clz_Torappu_ActArchiveCopperLuckyLevelData;
+}
+
+table clz_Torappu_ActArchiveCopperData {
+    coppers: [dict__string__clz_Torappu_ActArchiveCopperItemData];
+    copperTypes: [dict__string__clz_Torappu_ActArchiveCopperTypeData];
+    gilds: [dict__string__clz_Torappu_ActArchiveCopperGildData];
+    luckyLevels: [dict__string__clz_Torappu_ActArchiveCopperLuckyLevelData];
+}
+
+table clz_Torappu_RoguelikeArchiveComponentData {
+    relic: clz_Torappu_ActArchiveRelicData;
+    capsule: clz_Torappu_ActArchiveCapsuleData;
+    trap: clz_Torappu_ActArchiveTrapData;
+    chat: clz_Torappu_ActArchiveChatData;
+    endbook: clz_Torappu_ActArchiveEndbookData;
+    buff: clz_Torappu_ActArchiveBuffData;
+    totem: clz_Torappu_ActArchiveTotemData;
+    chaos: clz_Torappu_ActArchiveChaosData;
+    fragment: clz_Torappu_ActArchiveFragmentData;
+    disaster: clz_Torappu_ActArchiveDisasterData;
+    wrath: clz_Torappu_ActArchiveWrathData;
+    copper: clz_Torappu_ActArchiveCopperData;
+}
+
+enum enum__Torappu_ActArchiveType : int {
+    NONE = 0,
+    TIMELINE = 1,
+    MUSIC = 2,
+    PIC = 3,
+    AVG = 4,
+    STORY = 5,
+    NEWS = 6,
+    BUFF = 7,
+    RELIC = 8,
+    CAPSULE = 9,
+    TRAP = 10,
+    CHAT = 11,
+    LANDMARK = 12,
+    LOG = 13,
+    ACTIVITY_ENTRY = 14,
+    DYNAMIC_MUSIC = 15,
+    DYNAMIC_PIC = 16,
+    ENDBOOK = 17,
+    DYNAMIC_STORY = 18,
+    TOTEM = 19,
+    CHAOS = 20,
+    CHALLENGE_BOOK = 21,
+    ACHIEVEMENT = 22,
+    QUEST = 23,
+    FRAGMENT = 24,
+    DISASTER = 25,
+    COPPER = 26,
+    WRATH = 27,
+}
+
+table clz_Torappu_RoguelikeArchiveUnlockCondDesc {
+    archiveType: enum__Torappu_ActArchiveType;
+    description: string;
+}
+
+table dict__string__clz_Torappu_RoguelikeArchiveUnlockCondDesc {
+    key: string(key);
+    value: clz_Torappu_RoguelikeArchiveUnlockCondDesc;
+}
+
+table clz_Torappu_RoguelikeArchiveEnroll {
+    archiveType: enum__Torappu_ActArchiveType;
+    enrollId: string;
+}
+
+table dict__string__clz_Torappu_RoguelikeArchiveEnroll {
+    key: string(key);
+    value: clz_Torappu_RoguelikeArchiveEnroll;
+}
+
+table clz_Torappu_RoguelikeArchiveUnlockCondData {
+    unlockCondDesc: [dict__string__clz_Torappu_RoguelikeArchiveUnlockCondDesc];
+    enroll: [dict__string__clz_Torappu_RoguelikeArchiveEnroll];
+}
+
+table clz_Torappu_RoguelikeTopicDetailConst_PlayerLevelData {
+    exp: int;
+    populationUp: int;
+    squadCapacityUp: int;
+    battleCharLimitUp: int;
+    maxHpUp: int;
+}
+
+table dict__int__clz_Torappu_RoguelikeTopicDetailConst_PlayerLevelData {
+    key: int(key);
+    value: clz_Torappu_RoguelikeTopicDetailConst_PlayerLevelData;
+}
+
+enum enum__Torappu_EvolvePhase : int {
+    PHASE_0 = 0,
+    PHASE_1 = 1,
+    PHASE_2 = 2,
+    PHASE_3 = 3,
+    E_NUM = 4,
+}
+
+table clz_Torappu_RoguelikeTopicDetailConst_CharUpgradeData {
+    evolvePhase: enum__Torappu_EvolvePhase;
+    skillLevel: int;
+    skillSpecializeLevel: int;
+}
+
+table dict__int__clz_Torappu_RoguelikeTopicDetailConst_CharUpgradeData {
+    key: int(key);
+    value: clz_Torappu_RoguelikeTopicDetailConst_CharUpgradeData;
+}
+
+table dict__int__string {
+    key: int(key);
+    value: string;
+}
+
+table clz_Torappu_RoguelikeTopicDetailConst_PredefinedPlayerLevelData {
+    levels: [dict__int__clz_Torappu_RoguelikeTopicDetailConst_PlayerLevelData];
+}
+
+table dict__string__clz_Torappu_RoguelikeTopicDetailConst_PredefinedPlayerLevelData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeTopicDetailConst_PredefinedPlayerLevelData;
+}
+
+table clz_Torappu_RoguelikeTopicDetailConst {
+    playerLevelTable: [dict__int__clz_Torappu_RoguelikeTopicDetailConst_PlayerLevelData];
+    charUpgradeTable: [dict__int__clz_Torappu_RoguelikeTopicDetailConst_CharUpgradeData];
+    difficultyUpgradeRelicDescTable: [dict__int__string];
+    predefinedLevelTable: [dict__string__clz_Torappu_RoguelikeTopicDetailConst_PredefinedPlayerLevelData];
+    tokenBpId: string;
+    tokenOuterBuffId: string;
+    spOperatorLockedMessage: string;
+    previewedRewardsAccordingUpdateId: string;
+    tipButtonName: string;
+    collectButtonName: string;
+    bpSystemName: string;
+    autoSetKV: string;
+    bpPurchaseActiveEnroll: string;
+    defaultExpeditionSelectDesc: string;
+    gotCharMutationBuffToast: string;
+    gotCharEvolutionBuffToast: string;
+    gotSquadBuffToast: string;
+    loseCharBuffToast: string;
+    monthTeamSystemName: string;
+    battlePassUpdateName: string;
+    monthCharCardTagName: string;
+    monthTeamDescTagName: string;
+    outerBuffCompleteText: string;
+    outerProgressTextColor: string;
+    challengeTaskTargetName: string;
+    challengeTaskConditionName: string;
+    challengeTaskRewardName: string;
+    challengeTaskModeName: string;
+    challengeTaskName: string;
+    outerBuffTokenSum: int;
+    needAllFrontNode: bool;
+    showBlurBack: bool;
+    endingIconBorderDifficulty: int;
+    endingIconBorderCount: int;
+    copySeedModeInfo: string;
+    copySucceededTextHint: string;
+    historicalRecordsCount: int;
+    historicalRecordsStartTime: long;
+    historicalRecordsMode: enum__Torappu_RoguelikeTopicMode;
+}
+
+table clz_Torappu_RoguelikeGameInitData {
+    modeId: enum__Torappu_RoguelikeTopicMode;
+    modeGrade: int;
+    predefinedId: string;
+    predefinedStyle: string;
+    initialBandRelic: [string];
+    initialRecruitGroup: [string];
+    initialHp: int;
+    initialPopulation: int;
+    initialGold: int;
+    initialSquadCapacity: int;
+    initialShield: int;
+    initialMaxHp: int;
+    initialKey: int;
+}
+
+enum enum__Torappu_LevelData_Difficulty : int {
+    NONE = 0,
+    NORMAL = 1,
+    FOUR_STAR = 2,
+    EASY = 4,
+    SIX_STAR = 8,
+    ALL = 15,
+}
+
+table clz_Torappu_RoguelikeGameStageData {
+    id: string;
+    linkedStageId: string;
+    levelId: string;
+    levelReplaceIds: [string];
+    code: string;
+    name: string;
+    loadingPicId: string;
+    description: string;
+    eliteDesc: string;
+    isBoss: int;
+    isElite: int;
+    difficulty: enum__Torappu_LevelData_Difficulty;
+    capsulePool: string;
+    capsuleProb: float;
+    vutresProb: [double];
+    boxProb: [double];
+    specialNodeId: string;
+    redCapsulePool: string;
+    redCapsuleProb: float;
+}
+
+table dict__string__clz_Torappu_RoguelikeGameStageData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeGameStageData;
+}
+
+table clz_Torappu_RoguelikeGameZoneData {
+    id: string;
+    name: string;
+    clockPerformance: string;
+    displayTime: string;
+    description: string;
+    buffDescription: string;
+    endingDescription: string;
+    backgroundId: string;
+    zoneIconId: string;
+    isHiddenZone: bool;
+    bgmSignal: string;
+    bgmSignalWithLowSan: string;
+}
+
+table dict__string__clz_Torappu_RoguelikeGameZoneData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeGameZoneData;
+}
+
+table clz_Torappu_RoguelikeZoneVariationData {
+}
+
+table dict__string__clz_Torappu_RoguelikeZoneVariationData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeZoneVariationData;
+}
+
+table clz_Torappu_RoguelikeGameTrapData {
+    itemId: string;
+    trapId: string;
+    trapDesc: string;
+}
+
+table dict__string__clz_Torappu_RoguelikeGameTrapData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeGameTrapData;
+}
+
+enum enum__Torappu_ProfessionCategory : int {
+    NONE = 0,
+    WARRIOR = 1,
+    SNIPER = 2,
+    TANK = 4,
+    MEDIC = 8,
+    SUPPORT = 16,
+    CASTER = 32,
+    SPECIAL = 64,
+    TOKEN = 128,
+    TRAP = 256,
+    PIONEER = 512,
+}
+
+enum enum__Torappu_RarityRankMask : int {
+    NONE = 0,
+    TIER_1 = 1,
+    TIER_2 = 2,
+    TIER_3 = 4,
+    TIER_4 = 8,
+    TIER_5 = 16,
+    TIER_6 = 32,
+    ALL = 63,
+}
+
+enum enum__Torappu_ProfessionID : int {
+    WARRIOR = 0,
+    SNIPER = 1,
+    TANK = 2,
+    MEDIC = 3,
+    SUPPORT = 4,
+    CASTER = 5,
+    SPECIAL = 6,
+    PIONEER = 9,
+    TOKEN = 7,
+    TRAP = 8,
+}
+
+enum enum__Torappu_RarityRank : int {
+    TIER_1 = 0,
+    TIER_2 = 1,
+    TIER_3 = 2,
+    TIER_4 = 3,
+    TIER_5 = 4,
+    TIER_6 = 5,
+    E_NUM = 6,
+}
+
+table clz_Torappu_RoguelikeGameRecruitTicketData {
+    id: string;
+    profession: enum__Torappu_ProfessionCategory;
+    rarity: enum__Torappu_RarityRankMask;
+    professionList: [enum__Torappu_ProfessionID];
+    rarityList: [enum__Torappu_RarityRank];
+    extraEliteNum: int;
+    extraFreeRarity: [enum__Torappu_RarityRank];
+    extraCharIds: [string];
+}
+
+table dict__string__clz_Torappu_RoguelikeGameRecruitTicketData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeGameRecruitTicketData;
+}
+
+table clz_Torappu_RoguelikeGameUpgradeTicketData {
+    id: string;
+    profession: enum__Torappu_ProfessionCategory;
+    rarity: enum__Torappu_RarityRankMask;
+    professionList: [enum__Torappu_ProfessionID];
+    rarityList: [enum__Torappu_RarityRank];
+}
+
+table dict__string__clz_Torappu_RoguelikeGameUpgradeTicketData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeGameUpgradeTicketData;
+}
+
+enum enum__Torappu_CustomTicketType : int {
+    NONE = 0,
+    PURIFY = 1,
+    GET_CANDLE = 2,
+}
+
+table clz_Torappu_RoguelikeGameCustomTicketData {
+    id: string;
+    subType: enum__Torappu_CustomTicketType;
+    discardText: string;
+}
+
+table dict__string__clz_Torappu_RoguelikeGameCustomTicketData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeGameCustomTicketData;
+}
+
+table clz_Torappu_RoguelikeGameStashableTicketData {
+    ticketId: string;
+    stashedTicketId: string;
+}
+
+table dict__string__clz_Torappu_RoguelikeGameStashableTicketData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeGameStashableTicketData;
+}
+
+table clz_Torappu_Blackboard_DataPair {
+    key: string;
+    value: float;
+    valueStr: string;
+}
+
+table clz_Torappu_RoguelikeBuff {
+    key: string;
+    blackboard: [clz_Torappu_Blackboard_DataPair];
+}
+
+table clz_Torappu_RoguelikeGameRelicData {
+    id: string;
+    buffs: [clz_Torappu_RoguelikeBuff];
+}
+
+table dict__string__clz_Torappu_RoguelikeGameRelicData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeGameRelicData;
+}
+
+enum enum__Torappu_RoguelikeGameRelicCheckType : int {
+    NONE = 0,
+    PROFESSION = 1,
+    SUB_PROFESSION = 2,
+    UPGRADE = 3,
+}
+
+table clz_Torappu_RoguelikeGameRelicCheckParam {
+    valueProfessionMask: enum__Torappu_ProfessionCategory;
+    valueStrs: [string];
+    valueInt: int;
+}
+
+table clz_Torappu_RoguelikeGameRelicParamData {
+    id: string;
+    checkCharBoxTypes: [enum__Torappu_RoguelikeGameRelicCheckType];
+    checkCharBoxParams: [clz_Torappu_RoguelikeGameRelicCheckParam];
+}
+
+table dict__string__clz_Torappu_RoguelikeGameRelicParamData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeGameRelicParamData;
+}
+
+table clz_Torappu_RoguelikeGameRecruitGrpData {
+    id: string;
+    iconId: string;
+    name: string;
+    desc: string;
+    unlockDesc: string;
+}
+
+table dict__string__clz_Torappu_RoguelikeGameRecruitGrpData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeGameRecruitGrpData;
+}
+
+enum enum__Torappu_RoguelikeGameChoiceType : int {
+    NONE = 0,
+    LEAVE = 1,
+    NEXT = 2,
+    NEXT_PROB = 3,
+    TRADE = 4,
+    TRADE_PROB = 5,
+    SACRIFICE = 6,
+    TELEPORT = 7,
+    EXPEDITION = 8,
+    WISH = 9,
+    TRADE_PROB_SHOW = 10,
+    SACRIFICE_TOTEM = 11,
+    WISH_ALL = 12,
+    KILL = 13,
+    USE_STASHED_TICKET = 14,
+    EXPEDITION_ALL = 15,
+    EXPEDITION_RETURN_ALL = 16,
+    PACIFY_WRATH = 17,
+    GILD_COPPER = 18,
+    ITEM_REROLL = 19,
+    ITEM_TOP_UP = 20,
+    GILD_COPPER_ALL = 21,
+    JUMP_PROB = 22,
+    JUMP = 23,
+}
+
+enum enum__Torappu_RoguelikeChoiceLeftDecoType : int {
+    NONE = 0,
+    TASK = 1,
+    TASK_REWARD = 2,
+    DICE = 3,
+    VISION = 4,
+}
+
+enum enum__Torappu_RoguelikeChoiceDisplayType : int {
+    NONE = 0,
+    NORMAL = 1,
+    ITEM = 2,
+    TASK = 3,
+}
+
+enum enum__Torappu_RoguelikeChoiceHintType : int {
+    NONE = 0,
+    ITEM = 1,
+    CANDLED_CHAR = 2,
+    GUIDED_CHAR = 3,
+    SACRIFICE = 4,
+    SACRIFICE_TOTEM = 5,
+    EXPEDITION = 6,
+    CANDLE = 7,
+    GUIDED = 8,
+    HP = 9,
+    VISION = 10,
+    STASHED_RECRUIT = 11,
+    CHAOS = 12,
+    FRAGMENT = 13,
+    SP_ZONE_AP = 14,
+    COPPER_LUCK = 15,
+}
+
+table clz_Torappu_RoguelikeChoiceDisplayData {
+    type: enum__Torappu_RoguelikeChoiceDisplayType;
+    costHintType: enum__Torappu_RoguelikeChoiceHintType;
+    effectHintType: enum__Torappu_RoguelikeChoiceHintType;
+    funcIconId: string;
+    itemId: string;
+    difficultyUpgradeRelicGroupId: string;
+    taskId: string;
+}
+
+table clz_Torappu_RoguelikeGameChoiceData {
+    id: string;
+    title: string;
+    description: string;
+    lockedCoverDesc: string;
+    type: enum__Torappu_RoguelikeGameChoiceType;
+    leftDecoType: enum__Torappu_RoguelikeChoiceLeftDecoType;
+    nextSceneId: string;
+    icon: string;
+    displayData: clz_Torappu_RoguelikeChoiceDisplayData;
+    forceShowWhenOnlyLeave: bool;
+}
+
+table dict__string__clz_Torappu_RoguelikeGameChoiceData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeGameChoiceData;
+}
+
+table clz_Torappu_RoguelikeGameChoiceSceneData {
+    id: string;
+    title: string;
+    description: string;
+    background: string;
+    titleIcon: string;
+    subTypeId: int;
+    useHiddenMusic: bool;
+}
+
+table dict__string__clz_Torappu_RoguelikeGameChoiceSceneData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeGameChoiceSceneData;
+}
+
+enum enum__Torappu_RoguelikeEventType : int {
+    NONE = 0,
+    BATTLE_NORMAL = 1,
+    BATTLE_ELITE = 2,
+    BATTLE_BOSS = 4,
+    SHOP = 8,
+    REST = 16,
+    INCIDENT = 32,
+    TREASURE = 64,
+    ENTERTAINMENT = 128,
+    UNKNOWN = 256,
+    WISH = 512,
+    SACRIFICE = 1024,
+    EXPEDITION = 2048,
+    BATTLE_SHOP = 4096,
+    PORTAL = 8192,
+    MISSION = 16384,
+    STORY = 32768,
+    STORY_HIDDEN = 65536,
+    ALCHEMY = 131072,
+    DUEL = 262144,
+    STASHED_RECRUIT = 524288,
+    SPECIAL_ZONE = 1048576,
+    BATTLES = 7,
+    CHOICES = 1961712,
+    EVENTS = 1965816,
+    ALL = 1965823,
+}
+
+table clz_Torappu_RoguelikeGameNodeTypeData {
+    name: string;
+    description: string;
+}
+
+table dict__enum__Torappu_RoguelikeEventType__clz_Torappu_RoguelikeGameNodeTypeData {
+    key: enum__Torappu_RoguelikeEventType(key);
+    value: clz_Torappu_RoguelikeGameNodeTypeData;
+}
+
+table clz_Torappu_RoguelikeGameNodeSubTypeData {
+    eventType: enum__Torappu_RoguelikeEventType;
+    subTypeId: int;
+    iconId: string;
+    name: string;
+    description: string;
+}
+
+enum enum__Torappu_RoguelikeGameVariationType : int {
+    NONE = 0,
+    MAP = 1,
+    RES = 2,
+    BAT = 3,
+}
+
+table clz_Torappu_RoguelikeGameVariationData {
+    id: string;
+    type: enum__Torappu_RoguelikeGameVariationType;
+    outerName: string;
+    innerName: string;
+    functionDesc: string;
+    desc: string;
+    iconId: string;
+    sound: string;
+}
+
+table dict__string__clz_Torappu_RoguelikeGameVariationData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeGameVariationData;
+}
+
+table clz_Torappu_RoguelikeGameFusionData {
+    id: string;
+    type: enum__Torappu_RoguelikeGameVariationType;
+    name: string;
+    functionDesc: string;
+    desc: string;
+}
+
+table dict__string__clz_Torappu_RoguelikeGameFusionData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeGameFusionData;
+}
+
+enum enum__Torappu_RoguelikeGameCharBuffType : int {
+    NONE = 0,
+    MUTATION = 1,
+    EVOLUTION = 2,
+}
+
+table clz_Torappu_RoguelikeGameCharBuffData {
+    id: string;
+    buffType: enum__Torappu_RoguelikeGameCharBuffType;
+    iconId: string;
+    outerName: string;
+    innerName: string;
+    functionDesc: string;
+    desc: string;
+    buffs: [clz_Torappu_RoguelikeBuff];
+}
+
+table dict__string__clz_Torappu_RoguelikeGameCharBuffData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeGameCharBuffData;
+}
+
+table clz_Torappu_RoguelikeGameSquadBuffData {
+    id: string;
+    iconId: string;
+    outerName: string;
+    innerName: string;
+    functionDesc: string;
+    desc: string;
+    buffs: [clz_Torappu_RoguelikeBuff];
+}
+
+table dict__string__clz_Torappu_RoguelikeGameSquadBuffData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeGameSquadBuffData;
+}
+
+enum enum__Torappu_RoguelikeTaskRarity : int {
+    NORMAL = 0,
+    RARE = 1,
+    SUPER_RARE = 2,
+}
+
+table clz_Torappu_RoguelikeTaskData {
+    taskId: string;
+    taskName: string;
+    taskDesc: string;
+    rewardSceneId: string;
+    taskRarity: enum__Torappu_RoguelikeTaskRarity;
+}
+
+table dict__string__clz_Torappu_RoguelikeTaskData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeTaskData;
+}
+
+enum enum__Torappu_RoguelikeBankRewardCountType : int {
+    HIGHEST_RECORD = 0,
+    TOTAL_SUM = 1,
+}
+
+enum enum__Torappu_RoguelikeRewardExDropTagSrcType : int {
+    NONE = 0,
+    TREASURE = 1,
+    TOTEM = 2,
+    EXPLORE_TOOL = 3,
+    COPPER = 4,
+    EVIL_TEMPLE = 5,
+}
+
+table dict__enum__Torappu_RoguelikeRewardExDropTagSrcType__string {
+    key: enum__Torappu_RoguelikeRewardExDropTagSrcType(key);
+    value: string;
+}
+
+table clz_Torappu_RoguelikeGameConst {
+    initSceneName: string;
+    failSceneName: string;
+    hpItemId: string;
+    goldItemId: string;
+    populationItemId: string;
+    squadCapacityItemId: string;
+    expItemId: string;
+    initialBandShowGradeFlag: bool;
+    bankMaxGold: int;
+    bankCostId: string;
+    bankDrawCount: int;
+    bankDrawLimit: int;
+    bankRewardCountType: enum__Torappu_RoguelikeBankRewardCountType;
+    spZoneShopBgmSignal: string;
+    mimicEnemyIds: [string];
+    bossIds: [string];
+    goldChestTrapId: string;
+    normBoxTrapId: string;
+    rareBoxTrapId: string;
+    badBoxTrapId: string;
+    maxHpItemId: string;
+    shieldItemId: string;
+    keyItemId: string;
+    divinationKitItemId: string;
+    chestKeyCnt: int;
+    chestKeyItemId: string;
+    keyColorId: string;
+    onceNodeTypeList: [enum__Torappu_RoguelikeEventType];
+    vertNodeCostDialogUseItemIconType: bool;
+    gpScoreRatio: int;
+    overflowUsageSquadBuff: string;
+    specialTrapId: string;
+    trapRewardRelicId: string;
+    unlockRouteItemId: string;
+    unlockRouteItemCount: int;
+    hideBattleNodeName: string;
+    hideBattleNodeDescription: string;
+    hideNonBattleNodeName: string;
+    hideNonBattleNodeDescription: string;
+    charSelectExpeditionConflictToast: string;
+    charSelectNoUpgradeConflictToast: string;
+    itemDropTagDict: [dict__enum__Torappu_RoguelikeRewardExDropTagSrcType__string];
+    shopRefreshCostId: string;
+    expeditionLeaveToastFormat: string;
+    expeditionReturnDescCureUpgrade: string;
+    expeditionReturnDescUpgrade: string;
+    expeditionReturnDescCure: string;
+    expeditionReturnDesc: string;
+    expeditionSelectDescFormat: string;
+    expeditionReturnDescItem: string;
+    expeditionReturnRewardBlackList: [string];
+    travelLeaveToastFormat: string;
+    charSelectTravelConflictToast: string;
+    travelReturnDescUpgrade: string;
+    travelReturnDesc: string;
+    travelReturnDescItem: string;
+    traderReturnTitle: string;
+    traderReturnDesc: string;
+    candleReturnDescCandleUpgrade: string;
+    candleReturnDescCandle: string;
+    charSelectCandleConflictToast: string;
+    charSelectGuidedConflictToast: string;
+    charSelectNonGuidedConflictToast: string;
+    gainBuffDiffGrade: int;
+    dsPredictTips: string;
+    dsBuffActiveTips: string;
+    totemDesc: string;
+    copperGildDesc: string;
+    relicDesc: string;
+    buffDesc: string;
+    refreshNodeItemId: string;
+    storingRecruitDesc: string;
+    storingRecruitSucceedToast: string;
+    specialRecruitReductionDesc: string;
+    specialRecruitFuncDesc: string;
+    specialRecruitDetailDesc: string;
+    portalZones: [string];
+    diffDisplayZoneId: string;
+    exploreExpOnKill: string;
+    fusionName: string;
+    fusionNotifyToast: string;
+    haveSpZone: bool;
+    gotCharCandleBuffToast: string;
+    gotCharsCandleBuffToast: string;
+    stashedRecruitNodeDescription: string;
+    stashedRecruitEmptyNodeDescription: string;
+    recruitStashMaxNum: int;
+    recruitStashMinNum: int;
+    hasTopicCharSelectMenuButton: bool;
+}
+
+table clz_Torappu_RoguelikeGameShopDialogGroupData {
+    content: [string];
+}
+
+table dict__string__clz_Torappu_RoguelikeGameShopDialogGroupData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeGameShopDialogGroupData;
+}
+
+table clz_Torappu_RoguelikeGameShopDialogTypeData {
+    groups: [dict__string__clz_Torappu_RoguelikeGameShopDialogGroupData];
+}
+
+table dict__string__clz_Torappu_RoguelikeGameShopDialogTypeData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeGameShopDialogTypeData;
+}
+
+table clz_Torappu_RoguelikeGameShopDialogData {
+    types: [dict__string__clz_Torappu_RoguelikeGameShopDialogTypeData];
+}
+
+table clz_Torappu_RoguelikeTopicCapsule {
+    itemId: string;
+    maskType: enum__Torappu_RoguelikeEventType;
+    innerColor: string;
+}
+
+table dict__string__clz_Torappu_RoguelikeTopicCapsule {
+    key: string(key);
+    value: clz_Torappu_RoguelikeTopicCapsule;
+}
+
+table clz_Torappu_RoguelikeGameEndingData_LevelIcon {
+    level: int;
+    iconId: string;
+}
+
+table clz_Torappu_RoguelikeGameEndingData {
+    id: string;
+    familyId: int;
+    name: string;
+    desc: string;
+    bgId: string;
+    icons: [clz_Torappu_RoguelikeGameEndingData_LevelIcon];
+    priority: int;
+    changeEndingDesc: string;
+    bossIconId: string;
+}
+
+table dict__string__clz_Torappu_RoguelikeGameEndingData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeGameEndingData;
+}
+
+table clz_Torappu_RoguelikeGameFailEndingData {
+    id: string;
+    name: string;
+    desc: string;
+    iconId: string;
+    priority: int;
+}
+
+table dict__string__clz_Torappu_RoguelikeGameFailEndingData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeGameFailEndingData;
+}
+
+table clz_Torappu_RoguelikeBattleSummeryDescriptionData {
+    randomDescriptionList: [string];
+}
+
+table dict__enum__Torappu_RoguelikeTopicMode__clz_Torappu_RoguelikeBattleSummeryDescriptionData {
+    key: enum__Torappu_RoguelikeTopicMode(key);
+    value: clz_Torappu_RoguelikeBattleSummeryDescriptionData;
+}
+
+enum enum__Torappu_TipData_Category : int {
+    NONE = 0,
+    BATTLE = 1,
+    UI = 2,
+    BUILDING = 4,
+    GACHA = 8,
+    MISC = 16,
+    ALL = 31,
+}
+
+table clz_Torappu_TipData {
+    tip: string;
+    weight: float;
+    category: enum__Torappu_TipData_Category;
+}
+
+enum enum__Torappu_RoguelikeGameItemType : int {
+    NONE = 0,
+    HP = 1,
+    HPMAX = 2,
+    GOLD = 3,
+    POPULATION = 4,
+    EXP = 5,
+    SQUAD_CAPACITY = 6,
+    RECRUIT_TICKET = 7,
+    UPGRADE_TICKET = 8,
+    RELIC = 9,
+    BP_POINT = 10,
+    GROW_POINT = 11,
+    BAND = 12,
+    ACTIVE_TOOL = 13,
+    CAPSULE = 14,
+    POOL = 15,
+    RL_BP = 16,
+    RL_GP = 17,
+    KEY_POINT = 18,
+    SAN_POINT = 19,
+    DICE_POINT = 20,
+    DICE_TYPE = 21,
+    SHIELD = 22,
+    LOCKED_TREASURE = 23,
+    CUSTOM_TICKET = 24,
+    TOTEM = 25,
+    TOTEM_EFFECT = 26,
+    FEATURE = 27,
+    VISION = 28,
+    CHAOS = 29,
+    CHAOS_PURIFY = 30,
+    CHAOS_LEVEL = 31,
+    EXPLORE_TOOL = 32,
+    FRAGMENT = 33,
+    MAX_WEIGHT = 34,
+    DISASTER = 35,
+    DISASTER_TYPE = 36,
+    ABSTRACT_DISASTER = 37,
+    PILL = 38,
+    BIGPILL = 39,
+    COPPER = 40,
+    COPPER_BUFF = 41,
+    DIVINATION_KIT = 42,
+    WRATH = 43,
+    SPECIAL_ZONE_AP = 44,
+    COPPER_DRAW_NUM = 45,
+    STASH_RECRUIT_LIMIT = 46,
+}
+
+enum enum__Torappu_RoguelikeGameItemSubType : int {
+    NONE = 0,
+    CURSE = 1,
+    TEMP_TICKET = 2,
+    TOTEM_UPPER = 4,
+    TOTEM_LOWER = 8,
+    SECRET = 16,
+    SINGLE_RAND_FREE = 32,
+    RED_CAPSULE = 64,
+}
+
+enum enum__Torappu_RoguelikeGameItemRarity : int {
+    NONE = 0,
+    BORN = 1,
+    NORMAL = 2,
+    RARE = 3,
+    SUPER_RARE = 4,
+}
+
+table clz_Torappu_RoguelikeGameItemData {
+    id: string;
+    name: string;
+    description: string;
+    usage: string;
+    obtainApproach: string;
+    iconId: string;
+    itemIconGroupId: string;
+    type: enum__Torappu_RoguelikeGameItemType;
+    subType: enum__Torappu_RoguelikeGameItemSubType;
+    rarity: enum__Torappu_RoguelikeGameItemRarity;
+    sortId: int;
+    canSacrifice: bool;
+    tinyIconColor: string;
+    unlockCondDesc: string;
+    shortUsage: string;
+}
+
+table dict__string__clz_Torappu_RoguelikeGameItemData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeGameItemData;
+}
+
+table clz_Torappu_RoguelikeBandRefData {
+    itemId: string;
+    bandLevel: int;
+    normalBandId: string;
+}
+
+table dict__string__clz_Torappu_RoguelikeBandRefData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeBandRefData;
+}
+
+enum enum__Torappu_RoguelikeEndingDetailText_Type : int {
+    SHOW_CHOICE = 0,
+    SHOW_RELIC = 1,
+    SHOW_CAPSULE = 2,
+    SHOW_ACTIVE_TOOL = 3,
+    SHOW_ACCELERATE_CHAR = 4,
+    SHOW_NORMAL_RECRUIT = 5,
+    SHOW_DIRECT_RECRUIT = 6,
+    SHOW_FRIEND_RECRUIT = 7,
+    SHOW_FREE_RECRUIT = 8,
+    BUY = 9,
+    INVEST = 10,
+    SHOW_STAGE = 11,
+    SHOW_CONST = 12,
+    SUM = 13,
+    SHOW_BOSS_END = 14,
+    SHOW_BATTLE = 15,
+}
+
+table clz_Torappu_RoguelikeEndingDetailText {
+    textId: string;
+    text: string;
+    eventType: enum__Torappu_RoguelikeEventType;
+    spZoneEvtType: string;
+    showType: enum__Torappu_RoguelikeEndingDetailText_Type;
+    choiceSceneId: string;
+    paramList: [string];
+    otherPara1: string;
+}
+
+table clz_Torappu_RoguelikeEndingRelicDetailText {
+    relicId: string;
+    summaryEventText: string;
+}
+
+table clz_Torappu_RoguelikeGameTreasureData {
+    treasureId: string;
+    groupId: string;
+    subIndex: int;
+    name: string;
+    usage: string;
+}
+
+table dict__string__list_clz_Torappu_RoguelikeGameTreasureData {
+    key: string(key);
+    value: [clz_Torappu_RoguelikeGameTreasureData];
+}
+
+table clz_Torappu_RoguelikeDifficultyUpgradeRelicData {
+    relicId: string;
+    equivalentGrade: int;
+}
+
+table clz_Torappu_RoguelikeDifficultyUpgradeRelicGroupData {
+    relicData: [clz_Torappu_RoguelikeDifficultyUpgradeRelicData];
+}
+
+table dict__string__clz_Torappu_RoguelikeDifficultyUpgradeRelicGroupData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeDifficultyUpgradeRelicGroupData;
+}
+
+table clz_Torappu_RoguelikePredefinedStyleData {
+    styleId: string;
+    styleConfig: int;
+}
+
+table dict__string__clz_Torappu_RoguelikePredefinedStyleData {
+    key: string(key);
+    value: clz_Torappu_RoguelikePredefinedStyleData;
+}
+
+enum enum__Torappu_RoguelikeExpStyleConfigParam : int {
+    BATTLE_END_HP_LOSE_TEXT = 0,
+}
+
+table dict__enum__Torappu_RoguelikeExpStyleConfigParam__string {
+    key: enum__Torappu_RoguelikeExpStyleConfigParam(key);
+    value: string;
+}
+
+table clz_Torappu_RoguelikePredefinedExpStyleConfigData {
+    paramDict: [dict__enum__Torappu_RoguelikeExpStyleConfigParam__string];
+}
+
+table clz_Torappu_RoguelikePredefinedConstStyleData {
+    expStyleConfig: clz_Torappu_RoguelikePredefinedExpStyleConfigData;
+}
+
+table clz_Torappu_RoguelikeGameExploreToolData {
+    itemId: string;
+    trapId: string;
+    trapDesc: string;
+}
+
+table dict__string__clz_Torappu_RoguelikeGameExploreToolData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeGameExploreToolData;
+}
+
+table clz_Torappu_RoguelikeRollNodeGroupData {
+    nodeType: enum__Torappu_RoguelikeEventType;
+}
+
+table dict__string__clz_Torappu_RoguelikeRollNodeGroupData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeRollNodeGroupData;
+}
+
+table clz_Torappu_RoguelikeRollNodeData {
+    zoneId: string;
+    groups: [dict__string__clz_Torappu_RoguelikeRollNodeGroupData];
+}
+
+table dict__string__clz_Torappu_RoguelikeRollNodeData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeRollNodeData;
+}
+
+table clz_Torappu_RoguelikeRelicTipsData {
+    itemId: string;
+    toastText: string;
+}
+
+table dict__string__clz_Torappu_RoguelikeRelicTipsData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeRelicTipsData;
+}
+
+enum enum__Torappu_RoguelikeActivityType : int {
+    NONE = 0,
+    SEED_MODE = 1,
+}
+
+table clz_Torappu_RoguelikeActivityBasicData {
+    id: string;
+    type: enum__Torappu_RoguelikeActivityType;
+    startTime: long;
+    endTime: long;
+    isPresentSeedMode: bool;
+    isUnlockBadge: bool;
+    validMode: enum__Torappu_RoguelikeTopicMode;
+}
+
+table dict__string__clz_Torappu_RoguelikeActivityBasicData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeActivityBasicData;
+}
+
+table clz_Torappu_RoguelikeActivitySeedModeData_RoguelikeActivityOfficialSeedData {
+    seed: string;
+    sortId: int;
+    desc: string;
+}
+
+table clz_Torappu_RoguelikeActivitySeedModeData_RoguelikeActivitySeedModeConstData {
+    seedModeIntro: string;
+    emptyTextHint: string;
+    errorTextHint: string;
+    legitimateTextHint: string;
+    seedModeConfirmReplacement: string;
+    difficultyLevelTextHint: string;
+    lockedDifficultyLevelTextHint: string;
+    setDifficultyLevelTextHint: string;
+    notEnabledTextHint: string;
+    enabledTextHint: string;
+    useSucceededTextHint: string;
+    officialUseSucceededTextHint: string;
+    seedModeLockedTextHint: string;
+}
+
+table clz_Torappu_RoguelikeActivitySeedModeData {
+    officialSeedDataList: [clz_Torappu_RoguelikeActivitySeedModeData_RoguelikeActivityOfficialSeedData];
+    constData: clz_Torappu_RoguelikeActivitySeedModeData_RoguelikeActivitySeedModeConstData;
+}
+
+table dict__string__clz_Torappu_RoguelikeActivitySeedModeData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeActivitySeedModeData;
+}
+
+table clz_Torappu_RoguelikeActivityTable {
+    SEED_MODE: [dict__string__clz_Torappu_RoguelikeActivitySeedModeData];
+}
+
+table clz_Torappu_RoguelikeActivityData {
+    basicDatas: [dict__string__clz_Torappu_RoguelikeActivityBasicData];
+    activityTable: clz_Torappu_RoguelikeActivityTable;
+}
+
+table clz_Torappu_RoguelikeTopicDetail {
+    updates: [clz_Torappu_RoguelikeTopicUpdate];
+    enrolls: [dict__string__clz_Torappu_RoguelikeTopicEnroll];
+    milestones: [clz_Torappu_RoguelikeTopicBP];
+    milestoneUpdates: [clz_Torappu_RoguelikeTopicMilestoneUpdateData];
+    grandPrizes: [clz_Torappu_RoguelikeTopicBPGrandPrize];
+    monthMission: [clz_Torappu_RoguelikeTopicMonthMission];
+    monthSquad: [dict__string__clz_Torappu_RoguelikeTopicMonthSquad];
+    challenges: [dict__string__clz_Torappu_RoguelikeTopicChallenge];
+    difficulties: [clz_Torappu_RoguelikeTopicDifficulty];
+    bankRewards: [clz_Torappu_RoguelikeTopicBankReward];
+    archiveComp: clz_Torappu_RoguelikeArchiveComponentData;
+    archiveUnlockCond: clz_Torappu_RoguelikeArchiveUnlockCondData;
+    detailConst: clz_Torappu_RoguelikeTopicDetailConst;
+    init: [clz_Torappu_RoguelikeGameInitData];
+    stages: [dict__string__clz_Torappu_RoguelikeGameStageData];
+    zones: [dict__string__clz_Torappu_RoguelikeGameZoneData];
+    variation: [dict__string__clz_Torappu_RoguelikeZoneVariationData];
+    traps: [dict__string__clz_Torappu_RoguelikeGameTrapData];
+    recruitTickets: [dict__string__clz_Torappu_RoguelikeGameRecruitTicketData];
+    upgradeTickets: [dict__string__clz_Torappu_RoguelikeGameUpgradeTicketData];
+    customTickets: [dict__string__clz_Torappu_RoguelikeGameCustomTicketData];
+    stashableTickets: [dict__string__clz_Torappu_RoguelikeGameStashableTicketData];
+    relics: [dict__string__clz_Torappu_RoguelikeGameRelicData];
+    relicParams: [dict__string__clz_Torappu_RoguelikeGameRelicParamData];
+    recruitGrps: [dict__string__clz_Torappu_RoguelikeGameRecruitGrpData];
+    choices: [dict__string__clz_Torappu_RoguelikeGameChoiceData];
+    choiceScenes: [dict__string__clz_Torappu_RoguelikeGameChoiceSceneData];
+    nodeTypeData: [dict__enum__Torappu_RoguelikeEventType__clz_Torappu_RoguelikeGameNodeTypeData];
+    subTypeData: [clz_Torappu_RoguelikeGameNodeSubTypeData];
+    variationData: [dict__string__clz_Torappu_RoguelikeGameVariationData];
+    fusionData: [dict__string__clz_Torappu_RoguelikeGameFusionData];
+    charBuffData: [dict__string__clz_Torappu_RoguelikeGameCharBuffData];
+    squadBuffData: [dict__string__clz_Torappu_RoguelikeGameSquadBuffData];
+    taskData: [dict__string__clz_Torappu_RoguelikeTaskData];
+    gameConst: clz_Torappu_RoguelikeGameConst;
+    shopDialogData: clz_Torappu_RoguelikeGameShopDialogData;
+    capsuleDict: [dict__string__clz_Torappu_RoguelikeTopicCapsule];
+    endings: [dict__string__clz_Torappu_RoguelikeGameEndingData];
+    failEndings: [dict__string__clz_Torappu_RoguelikeGameFailEndingData];
+    battleSummeryDescriptions: [dict__enum__Torappu_RoguelikeTopicMode__clz_Torappu_RoguelikeBattleSummeryDescriptionData];
+    battleLoadingTips: [clz_Torappu_TipData];
+    items: [dict__string__clz_Torappu_RoguelikeGameItemData];
+    bandRef: [dict__string__clz_Torappu_RoguelikeBandRefData];
+    endingDetailList: [clz_Torappu_RoguelikeEndingDetailText];
+    endingRelicDetailList: [clz_Torappu_RoguelikeEndingRelicDetailText];
+    treasures: [dict__string__list_clz_Torappu_RoguelikeGameTreasureData];
+    difficultyUpgradeRelicGroups: [dict__string__clz_Torappu_RoguelikeDifficultyUpgradeRelicGroupData];
+    styles: [dict__string__clz_Torappu_RoguelikePredefinedStyleData];
+    styleConfig: clz_Torappu_RoguelikePredefinedConstStyleData;
+    exploreTools: [dict__string__clz_Torappu_RoguelikeGameExploreToolData];
+    rollNodeData: [dict__string__clz_Torappu_RoguelikeRollNodeData];
+    relicTipsData: [dict__string__clz_Torappu_RoguelikeRelicTipsData];
+    activity: clz_Torappu_RoguelikeActivityData;
+}
+
+table dict__string__clz_Torappu_RoguelikeTopicDetail {
+    key: string(key);
+    value: clz_Torappu_RoguelikeTopicDetail;
+}
+
+enum enum__Torappu_SanEffectRank : int {
+    SAN_EFFECT_0 = 0,
+    SAN_EFFECT_1 = 1,
+    SAN_EFFECT_2 = 2,
+    SAN_EFFECT_3 = 3,
+}
+
+table clz_Torappu_RoguelikeSanRangeData {
+    sanMax: int;
+    diceGroupId: string;
+    description: string;
+    sanDungeonEffect: enum__Torappu_SanEffectRank;
+    sanEffectRank: enum__Torappu_SanEffectRank;
+    sanEndingDesc: string;
+}
+
+table clz_Torappu_RoguelikeSanCheckConsts {
+    sanDecreaseToast: string;
+}
+
+table clz_Torappu_RoguelikeSanCheckModuleData {
+    sanRanges: [clz_Torappu_RoguelikeSanRangeData];
+    moduleConsts: clz_Torappu_RoguelikeSanCheckConsts;
+}
+
+table clz_Torappu_RoguelikeDiceData {
+    diceId: string;
+    description: string;
+    isUpgradeDice: int;
+    upgradeDiceId: string;
+    diceFaceCount: int;
+    battleDiceId: string;
+}
+
+table dict__string__clz_Torappu_RoguelikeDiceData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeDiceData;
+}
+
+enum enum__Torappu_DiceResultClass : int {
+    VERYBAD = 0,
+    BAD = 1,
+    NORMAL = 2,
+    GOOD = 3,
+    GREAT = 4,
+    BEST = 4,
+}
+
+enum enum__Torappu_DiceResultShowType : int {
+    RAW_TEXT = 0,
+    MUTATION = 1,
+    VIRTUE = 2,
+}
+
+table clz_Torappu_RoguelikeDiceRuleData {
+    dicePointMax: int;
+    diceResultClass: enum__Torappu_DiceResultClass;
+    diceGroupId: string;
+    diceEventId: string;
+    resultDesc: string;
+    showType: enum__Torappu_DiceResultShowType;
+    canReroll: bool;
+    diceEndingScene: string;
+    diceEndingDesc: string;
+    sound: string;
+}
+
+table dict__string__clz_Torappu_RoguelikeDiceRuleData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeDiceRuleData;
+}
+
+table dict__string__string {
+    key: string(key);
+    value: string;
+}
+
+table clz_Torappu_RoguelikeDiceRuleGroupData {
+    ruleGroupId: string;
+    minGoodNum: int;
+}
+
+table dict__string__clz_Torappu_RoguelikeDiceRuleGroupData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeDiceRuleGroupData;
+}
+
+table clz_Torappu_RoguelikeDicePredefineData {
+    modeId: enum__Torappu_RoguelikeTopicMode;
+    modeGrade: int;
+    predefinedId: string;
+    initialDiceCount: int;
+}
+
+table clz_Torappu_RoguelikeDiceModuleData {
+    dice: [dict__string__clz_Torappu_RoguelikeDiceData];
+    diceEvents: [dict__string__clz_Torappu_RoguelikeDiceRuleData];
+    diceChoices: [dict__string__string];
+    diceRuleGroups: [dict__string__clz_Torappu_RoguelikeDiceRuleGroupData];
+    dicePredefines: [clz_Torappu_RoguelikeDicePredefineData];
+}
+
+table clz_Torappu_RoguelikeChaosData {
+    chaosId: string;
+    level: int;
+    nextChaosId: string;
+    prevChaosId: string;
+    iconId: string;
+    name: string;
+    functionDesc: string;
+    desc: string;
+    sound: string;
+    sortId: int;
+}
+
+table dict__string__clz_Torappu_RoguelikeChaosData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeChaosData;
+}
+
+enum enum__Torappu_ChaosEffectRank : int {
+    CHAOS_EFFECT_0 = 0,
+    CHAOS_EFFECT_1 = 1,
+    CHAOS_EFFECT_2 = 2,
+}
+
+table clz_Torappu_RoguelikeChaosRangeData {
+    chaosMax: int;
+    chaosDungeonEffect: enum__Torappu_ChaosEffectRank;
+}
+
+table clz_Torappu_RoguelikeChaosPredefineLevelInfo {
+    chaosLevelBeginNum: int;
+    chaosLevelEndNum: int;
+}
+
+table dict__int__clz_Torappu_RoguelikeChaosPredefineLevelInfo {
+    key: int(key);
+    value: clz_Torappu_RoguelikeChaosPredefineLevelInfo;
+}
+
+table dict__string__list_dict__int__clz_Torappu_RoguelikeChaosPredefineLevelInfo {
+    key: string(key);
+    value: [dict__int__clz_Torappu_RoguelikeChaosPredefineLevelInfo];
+}
+
+table clz_Torappu_RoguelikeChaosModuleConsts {
+    maxChaosLevel: int;
+    maxChaosSlot: int;
+    chaosNotMaxDescription: string;
+    chaosMaxDescription: string;
+    chaosPredictDescription: string;
+}
+
+table clz_Torappu_RoguelikeChaosModuleData {
+    chaosDatas: [dict__string__clz_Torappu_RoguelikeChaosData];
+    chaosRanges: [clz_Torappu_RoguelikeChaosRangeData];
+    levelInfoDict: [dict__string__list_dict__int__clz_Torappu_RoguelikeChaosPredefineLevelInfo];
+    moduleConsts: clz_Torappu_RoguelikeChaosModuleConsts;
+}
+
+enum enum__Torappu_RoguelikeTotemColorType : int {
+    NONE = 0,
+    RED = 1,
+    GREEN = 2,
+    BLUE = 3,
+    ALL = 4,
+}
+
+enum enum__Torappu_RoguelikeTotemPosType : int {
+    LOCATION = 0,
+    EFFECT = 1,
+}
+
+enum enum__Torappu_RoguelikeTotemBlurNodeType : int {
+    NONE = 0,
+    BATTLE = 1,
+    NO_BATTLE = 2,
+}
+
+table clz_Torappu_RoguelikeTotemLinkedNodeTypeData {
+    effectiveNodeTypes: [enum__Torappu_RoguelikeEventType];
+    blurNodeTypes: [enum__Torappu_RoguelikeTotemBlurNodeType];
+}
+
+table clz_Torappu_RoguelikeTotemBuffData {
+    totemId: string;
+    color: enum__Torappu_RoguelikeTotemColorType;
+    pos: enum__Torappu_RoguelikeTotemPosType;
+    rhythm: string;
+    normalDesc: string;
+    synergyDesc: string;
+    archiveDesc: string;
+    combineGroupName: string;
+    bgIconId: string;
+    isManual: bool;
+    linkedNodeTypeData: clz_Torappu_RoguelikeTotemLinkedNodeTypeData;
+    distanceMin: int;
+    distanceMax: int;
+    vertPassable: bool;
+    expandLength: int;
+    onlyForVert: bool;
+    portalLinkedNodeTypeData: clz_Torappu_RoguelikeTotemLinkedNodeTypeData;
+}
+
+table dict__string__clz_Torappu_RoguelikeTotemBuffData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeTotemBuffData;
+}
+
+table clz_Torappu_RoguelikeTotemSubBuffData {
+    subBuffId: string;
+    name: string;
+    desc: string;
+    combinedDesc: string;
+    info: string;
+}
+
+table dict__string__clz_Torappu_RoguelikeTotemSubBuffData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeTotemSubBuffData;
+}
+
+table dict__enum__Torappu_RoguelikeTotemColorType__string {
+    key: enum__Torappu_RoguelikeTotemColorType(key);
+    value: string;
+}
+
+table clz_Torappu_RoguelikeTotemModuleConsts {
+    totemPredictDescription: string;
+    colorCombineDesc: [dict__enum__Torappu_RoguelikeTotemColorType__string];
+    bossCombineDesc: string;
+    battleNoPredictDescription: string;
+    shopNoGoodsDescription: string;
+}
+
+table clz_Torappu_RoguelikeTotemBuffModuleData {
+    totemBuffDatas: [dict__string__clz_Torappu_RoguelikeTotemBuffData];
+    subBuffs: [dict__string__clz_Torappu_RoguelikeTotemSubBuffData];
+    moduleConsts: clz_Torappu_RoguelikeTotemModuleConsts;
+}
+
+table clz_Torappu_RoguelikeVisionData {
+    sightNum: int;
+    level: int;
+    canForesee: bool;
+    dividedDis: int;
+    status: string;
+    clr: string;
+    desc1: string;
+    desc2: string;
+    icon: string;
+}
+
+table dict__int__clz_Torappu_RoguelikeVisionData {
+    key: int(key);
+    value: clz_Torappu_RoguelikeVisionData;
+}
+
+enum enum__Torappu_RoguelikeVisionModuleData_VisionChoiceCheckType : int {
+    LOWER = 0,
+    UPPER = 1,
+}
+
+table clz_Torappu_RoguelikeVisionModuleData_VisionChoiceConfig {
+    value: int;
+    type: enum__Torappu_RoguelikeVisionModuleData_VisionChoiceCheckType;
+}
+
+table dict__string__clz_Torappu_RoguelikeVisionModuleData_VisionChoiceConfig {
+    key: string(key);
+    value: clz_Torappu_RoguelikeVisionModuleData_VisionChoiceConfig;
+}
+
+table clz_Torappu_RoguelikeVisionModuleConsts {
+    maxVision: int;
+    totemBottomDescription: string;
+    chestBottomDescription: string;
+    goodsBottomDescription: string;
+}
+
+table clz_Torappu_RoguelikeVisionModuleData {
+    visionDatas: [dict__int__clz_Torappu_RoguelikeVisionData];
+    visionChoices: [dict__string__clz_Torappu_RoguelikeVisionModuleData_VisionChoiceConfig];
+    moduleConsts: clz_Torappu_RoguelikeVisionModuleConsts;
+}
+
+enum enum__Torappu_RoguelikeFragmentType : int {
+    NONE = 0,
+    INSPIRATION = 1,
+    WISH = 2,
+    IDEA = 3,
+}
+
+table clz_Torappu_RoguelikeFragmentData {
+    id: string;
+    type: enum__Torappu_RoguelikeFragmentType;
+    value: int;
+    weight: int;
+}
+
+table dict__string__clz_Torappu_RoguelikeFragmentData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeFragmentData;
+}
+
+table clz_Torappu_RoguelikeFragmentTypeData {
+    type: enum__Torappu_RoguelikeFragmentType;
+    typeName: string;
+    typeDesc: string;
+    typeIconId: string;
+}
+
+table dict__string__clz_Torappu_RoguelikeFragmentTypeData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeFragmentTypeData;
+}
+
+table clz_Torappu_RoguelikeFragmentModuleConsts {
+    weightStatusSafeDesc: string;
+    weightStatusLimitDesc: string;
+    weightStatusOverweightDesc: string;
+    charWeightSlot: int;
+    limitWeightThresholdValue: int;
+    overWeightThresholdValue: int;
+    maxAlchemyField: int;
+    maxAlchemyCount: int;
+    fragmentBagWeightLimitTips: string;
+    fragmentBagWeightOverWeightTips: string;
+    weightUpgradeToastFormat: string;
+}
+
+table clz_Torappu_RoguelikeFragmentBuffData {
+    itemId: string;
+    maskType: enum__Torappu_RoguelikeEventType;
+    desc: string;
+}
+
+table dict__string__clz_Torappu_RoguelikeFragmentBuffData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeFragmentBuffData;
+}
+
+enum enum__Torappu_AlchemyPoolRarityType : int {
+    NONE = -1,
+    NORMAL = 0,
+    RARE = 1,
+    SUPER_RARE = 2,
+}
+
+table clz_Torappu_RoguelikeAlchemyData {
+    fragmentTypeList: [enum__Torappu_RoguelikeFragmentType];
+    fragmentSquareSum: int;
+    poolRarity: enum__Torappu_AlchemyPoolRarityType;
+    relicProp: float;
+    shieldProp: float;
+    populationProp: float;
+    overrideConditionBandIds: [string];
+    overrideRecipeId: string;
+}
+
+table dict__string__clz_Torappu_RoguelikeAlchemyData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeAlchemyData;
+}
+
+table clz_Torappu_RoguelikeAlchemyFormulationData {
+    fragmentIds: [string];
+    rewardId: string;
+    rewardCount: int;
+    rewardItemType: enum__Torappu_RoguelikeGameItemType;
+}
+
+table dict__string__clz_Torappu_RoguelikeAlchemyFormulationData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeAlchemyFormulationData;
+}
+
+table clz_Torappu_RoguelikeFragmentLevelRelatedData {
+    weightUp: int;
+}
+
+table dict__int__clz_Torappu_RoguelikeFragmentLevelRelatedData {
+    key: int(key);
+    value: clz_Torappu_RoguelikeFragmentLevelRelatedData;
+}
+
+table clz_Torappu_RoguelikeFragmentModuleData {
+    fragmentData: [dict__string__clz_Torappu_RoguelikeFragmentData];
+    fragmentTypeData: [dict__string__clz_Torappu_RoguelikeFragmentTypeData];
+    moduleConsts: clz_Torappu_RoguelikeFragmentModuleConsts;
+    fragmentBuffData: [dict__string__clz_Torappu_RoguelikeFragmentBuffData];
+    alchemyData: [dict__string__clz_Torappu_RoguelikeAlchemyData];
+    alchemyFormulaData: [dict__string__clz_Torappu_RoguelikeAlchemyFormulationData];
+    fragmentLevelData: [dict__int__clz_Torappu_RoguelikeFragmentLevelRelatedData];
+}
+
+table clz_Torappu_RoguelikeDisasterData {
+    id: string;
+    iconId: string;
+    toastIconId: string;
+    level: int;
+    name: string;
+    levelName: string;
+    type: string;
+    functionDesc: string;
+    desc: string;
+    sound: string;
+}
+
+table dict__string__clz_Torappu_RoguelikeDisasterData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeDisasterData;
+}
+
+table clz_Torappu_RoguelikeDisasterModuleData {
+    disasterData: [dict__string__clz_Torappu_RoguelikeDisasterData];
+}
+
+table clz_Torappu_RoguelikePermNodeUpgradeItemData {
+    upgradeId: string;
+    nodeType: enum__Torappu_RoguelikeEventType;
+    nodeLevel: int;
+    costItemId: string;
+    costItemCount: int;
+    desc: string;
+    nodeName: string;
+}
+
+table clz_Torappu_RoguelikeTempNodeUpgradeItemData {
+    upgradeId: string;
+    nodeType: enum__Torappu_RoguelikeEventType;
+    sortId: int;
+    costItemId: string;
+    costItemCount: int;
+    desc: string;
+}
+
+table clz_Torappu_RoguelikeNodeUpgradeData {
+    nodeType: enum__Torappu_RoguelikeEventType;
+    sortId: int;
+    permItemList: [clz_Torappu_RoguelikePermNodeUpgradeItemData];
+    tempItemList: [clz_Torappu_RoguelikeTempNodeUpgradeItemData];
+}
+
+table dict__string__clz_Torappu_RoguelikeNodeUpgradeData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeNodeUpgradeData;
+}
+
+table clz_Torappu_RoguelikeNodeUpgradeModuleData {
+    nodeUpgradeDataMap: [dict__string__clz_Torappu_RoguelikeNodeUpgradeData];
+}
+
+enum enum__Torappu_RoguelikeCopperBuffType : int {
+    NONE = 0,
+    REFRESH = 1,
+    MOVE = 2,
+}
+
+table clz_Torappu_RoguelikeCopperData {
+    id: string;
+    groupId: string;
+    gildTypeId: string;
+    luckyLevel: enum__Torappu_RoguelikeCopperLuckyLevel;
+    buffType: enum__Torappu_RoguelikeCopperBuffType;
+    layerCntDesc: string;
+    poemList: [string];
+    alwaysShowCountDown: bool;
+    buffItemIdList: [string];
+    isAllLuckyLevel: bool;
+}
+
+table dict__string__clz_Torappu_RoguelikeCopperData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeCopperData;
+}
+
+enum enum__Torappu_RoguelikeCopperDivineType : int {
+    NONE = 0,
+    DIVINE = 1,
+    EVENT = 2,
+}
+
+enum enum__Torappu_RoguelikeCopperDivineResultType : int {
+    NONE = 0,
+    GOOD = 1,
+    NORMAL = 2,
+    BAD = 3,
+}
+
+table clz_Torappu_RoguelikeCopperDivineData {
+    eventId: string;
+    groupId: string;
+    showDesc: string;
+    divineType: enum__Torappu_RoguelikeCopperDivineType;
+    resultType: enum__Torappu_RoguelikeCopperDivineResultType;
+}
+
+table dict__string__clz_Torappu_RoguelikeCopperDivineData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeCopperDivineData;
+}
+
+table clz_Torappu_RoguelikeCopperGildTypeData {
+    gildTypeId: string;
+    gildName: string;
+    gildDesc: string;
+}
+
+table dict__string__clz_Torappu_RoguelikeCopperGildTypeData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeCopperGildTypeData;
+}
+
+table clz_Torappu_RoguelikeCopperModuleConsts {
+    copperDrawMaxNum: int;
+    copperDrawMinNum: int;
+    copperAllLuckyLevelGildId: string;
+    copperDrawFreezeCostItemId: string;
+    copperDrawFreezeCostCount: [int];
+}
+
+table clz_Torappu_RoguelikeCopperModuleData {
+    copperData: [dict__string__clz_Torappu_RoguelikeCopperData];
+    copperDivineData: [dict__string__clz_Torappu_RoguelikeCopperDivineData];
+    copperGildTypeData: [dict__string__clz_Torappu_RoguelikeCopperGildTypeData];
+    changeCopperMap: [dict__string__string];
+    moduleConsts: clz_Torappu_RoguelikeCopperModuleConsts;
+}
+
+table clz_Torappu_RoguelikeWrathData {
+    id: string;
+    group: string;
+    level: int;
+    name: string;
+    levelName: string;
+    functionDesc: string;
+    desc: string;
+    isPacified: bool;
+}
+
+table dict__string__clz_Torappu_RoguelikeWrathData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeWrathData;
+}
+
+table clz_Torappu_RoguelikeWrathModuleConsts {
+    getWrathTransition: string;
+    getWrathToast: string;
+    hiddenWrathType: string;
+    pacifiedWrathLevel: int;
+}
+
+table clz_Torappu_RoguelikeWrathModuleData {
+    wrathData: [dict__string__clz_Torappu_RoguelikeWrathData];
+    moduleConsts: clz_Torappu_RoguelikeWrathModuleConsts;
+}
+
+table clz_Torappu_RoguelikeCandleModuleConsts {
+    candleHolderBuffId: string;
+}
+
+table clz_Torappu_RoguelikeCandleModuleData {
+    candleTicketIdList: [string];
+    moduleConsts: clz_Torappu_RoguelikeCandleModuleConsts;
+    candleBattleStageIdList: [string];
+}
+
+enum enum__Torappu_RoguelikeSkyZoneNodeType : int {
+    NONE = 0,
+    ORIGIN = 1,
+    BATTLE = 2,
+    TRIAL_GATE = 4,
+    INCIDENT = 8,
+    TREASURE = 16,
+    SHOP = 32,
+    SACRIFICE = 64,
+    ENTERTAINMENT = 128,
+    MARKET = 256,
+    BATTLE_HARD = 512,
+    INCIDENT_BOSS = 1024,
+    INCIDENT_BOSS_ONLY = 2048,
+    CHOICES = 3548,
+    BATTLES = 514,
+}
+
+table clz_Torappu_RoguelikeSkyNodeData {
+    evtType: enum__Torappu_RoguelikeSkyZoneNodeType;
+    name: string;
+    iconId: string;
+    effId: string;
+    desc: string;
+    nameBkgClr: string;
+    selectClr: string;
+    isRepeatedly: bool;
+}
+
+table dict__string__clz_Torappu_RoguelikeSkyNodeData {
+    key: string(key);
+    value: clz_Torappu_RoguelikeSkyNodeData;
+}
+
+table clz_Torappu_RoguelikeSkyNodeSubTypeData {
+    evtType: enum__Torappu_RoguelikeSkyZoneNodeType;
+    subTypeId: int;
+    desc: string;
+}
+
+table clz_Torappu_RoguelikeSkyModuleConsts {
+    skyApItemId: string;
+    skyMaxColumns: int;
+    skySacrificeChoiceDynamicKey: string;
+}
+
+table clz_Torappu_RoguelikeSkyModuleData {
+    nodeData: [dict__string__clz_Torappu_RoguelikeSkyNodeData];
+    subTypeData: [clz_Torappu_RoguelikeSkyNodeSubTypeData];
+    moduleConsts: clz_Torappu_RoguelikeSkyModuleConsts;
+}
+
+table clz_Torappu_RoguelikeModule {
+    moduleTypes: [enum__Torappu_RoguelikeModuleType];
+    sanCheck: clz_Torappu_RoguelikeSanCheckModuleData;
+    dice: clz_Torappu_RoguelikeDiceModuleData;
+    chaos: clz_Torappu_RoguelikeChaosModuleData;
+    totemBuff: clz_Torappu_RoguelikeTotemBuffModuleData;
+    vision: clz_Torappu_RoguelikeVisionModuleData;
+    fragment: clz_Torappu_RoguelikeFragmentModuleData;
+    disaster: clz_Torappu_RoguelikeDisasterModuleData;
+    nodeUpgrade: clz_Torappu_RoguelikeNodeUpgradeModuleData;
+    copper: clz_Torappu_RoguelikeCopperModuleData;
+    wrath: clz_Torappu_RoguelikeWrathModuleData;
+    candle: clz_Torappu_RoguelikeCandleModuleData;
+    sky: clz_Torappu_RoguelikeSkyModuleData;
+}
+
+table dict__string__clz_Torappu_RoguelikeModule {
+    key: string(key);
+    value: clz_Torappu_RoguelikeModule;
+}
+
+enum enum__Torappu_RoguelikeTopicDevNodeType : int {
+    BRANCH = 0,
+    KEY = 1,
+    NONE = 10,
+}
+
+enum enum__Torappu_RoguelikeTopicDevTokenDisplayForm : int {
+    ABSOLUTE_VAL = 0,
+    PERCENTAGE = 1,
+}
+
+table clz_Torappu_RoguelikeTopicDisplayItem {
+    displayType: string;
+    displayNum: int;
+    displayForm: enum__Torappu_RoguelikeTopicDevTokenDisplayForm;
+    tokenDesc: string;
+    sortId: int;
+}
+
+table clz_Torappu_RoguelikeTopicDev {
+    buffId: string;
+    sortId: int;
+    nodeType: enum__Torappu_RoguelikeTopicDevNodeType;
+    nextNodeId: [string];
+    frontNodeId: [string];
+    tokenCost: int;
+    buffName: string;
+    buffIconId: string;
+    buffTypeName: string;
+    buffDisplayInfo: [clz_Torappu_RoguelikeTopicDisplayItem];
+}
+
+table dict__string__clz_Torappu_RoguelikeTopicDev {
+    key: string(key);
+    value: clz_Torappu_RoguelikeTopicDev;
+}
+
+table clz_Torappu_RoguelikeTopicDevToken {
+    sortId: int;
+    displayForm: enum__Torappu_RoguelikeTopicDevTokenDisplayForm;
+    tokenDesc: string;
+}
+
+table dict__string__clz_Torappu_RoguelikeTopicDevToken {
+    key: string(key);
+    value: clz_Torappu_RoguelikeTopicDevToken;
+}
+
+table clz_Torappu_RL01EndingText {
+    summaryVariation: string;
+    summaryFusion: string;
+    summaryCapsule: string;
+    summaryActor: string;
+    summaryTop: string;
+    summaryZone: string;
+    summaryEnding: string;
+    summaryDifficultyZone: string;
+    summaryDifficultyEnding: string;
+    summaryMode: string;
+    summaryGroup: string;
+    summarySupport: string;
+    summaryNormalRecruit: string;
+    summaryDirectRecruit: string;
+    summaryFriendRecruit: string;
+    summaryFreeRecruit: string;
+    summaryMonthRecruit: string;
+    summaryUpgrade: string;
+    summaryCompleteEnding: string;
+    summaryEachZone: string;
+    summaryMeetSpZone: string;
+    summaryPerfectBattle: string;
+    summaryMeetBattle: string;
+    summaryMeetEvent: string;
+    summaryMeetShop: string;
+    summaryMeetTreasure: string;
+    summaryMeetSecretpath: string;
+    summaryExchangeRelic: string;
+    summaryMeetTrade: string;
+    summaryBuy: string;
+    summaryBuyWithPriceId: string;
+    summaryInvest: string;
+    summaryGet: string;
+    summaryRelic: string;
+    summarySafeHouse: string;
+    summaryFailEnd: string;
+    summaryStockRecruitTicket: string;
+    summaryDuelWin: string;
+    summaryDuelTie: string;
+    summaryDuelLose: string;
+    summaryExpeditionGo: string;
+    summaryExpeditionBack: string;
+}
+
+table clz_Torappu_RL01DifficultyExt {
+    modeDifficulty: enum__Torappu_RoguelikeTopicMode;
+    grade: int;
+    buffDesc: [string];
+}
+
+table clz_Torappu_RL01CustomizeData {
+    developments: [dict__string__clz_Torappu_RoguelikeTopicDev];
+    developmentTokens: [dict__string__clz_Torappu_RoguelikeTopicDevToken];
+    endingText: clz_Torappu_RL01EndingText;
+    difficulties: [clz_Torappu_RL01DifficultyExt];
+}
+
+enum enum__Torappu_RL02DevelopmentNodeType : int {
+    NONE = 0,
+    SMALL = 1,
+    NORMAL = 2,
+    LARGE_RHODES = 3,
+    LARGE_ABYSSAL = 4,
+    LARGE_IBERIA = 5,
+}
+
+enum enum__Torappu_RL02DevelopmentEffectType : int {
+    BUFF = 0,
+    RAW_TEXT_EFFECT = 1,
+    RAW_TEXT_BAND = 2,
+    NONE = 10,
+}
+
+table clz_Torappu_RL02Development {
+    buffId: string;
+    nodeType: enum__Torappu_RL02DevelopmentNodeType;
+    frontNodeId: [string];
+    nextNodeId: [string];
+    positionP: int;
+    positionR: int;
+    tokenCost: int;
+    buffName: string;
+    buffIconId: string;
+    effectType: enum__Torappu_RL02DevelopmentEffectType;
+    rawDesc: string;
+    buffDisplayInfo: [clz_Torappu_RoguelikeTopicDisplayItem];
+    enrollId: string;
+}
+
+table dict__string__clz_Torappu_RL02Development {
+    key: string(key);
+    value: clz_Torappu_RL02Development;
+}
+
+table clz_Torappu_RL02DevRawTextBuffGroup {
+    nodeIdList: [string];
+    useLevelMark: bool;
+    groupIconId: string;
+    useUpBreak: bool;
+    sortId: int;
+}
+
+table clz_Torappu_RL02DevelopmentLine {
+    fromNode: string;
+    toNode: string;
+    fromNodeP: int;
+    fromNodeR: int;
+    toNodeP: int;
+    toNodeR: int;
+    enrollId: string;
+}
+
+table clz_Torappu_RL02EndingText {
+    summaryMutation: string;
+    summaryDice: string;
+    summaryDiceResultGood: string;
+    summaryDiceResultNormal: string;
+    summaryDiceResultBad: string;
+    summaryDiceResultDesc: string;
+    summaryCommuDesc: string;
+    summaryHiddenDesc: string;
+    summaryKnightDesc: string;
+    summaryGoldDesc: string;
+    summaryPracticeDesc: string;
+    summaryCommuEmptyDesc: string;
+    summaryCommuNotEmptyDesc: string;
+    summaryHiddenPassedDesc: string;
+    summaryHiddenNotPassedDesc: string;
+    summaryKnightPassedDesc: string;
+    summaryKnightNotPassedDesc: string;
+    summaryGoldThreshold: int;
+    summaryGoldHighDesc: string;
+    summaryGoldLowDesc: string;
+    summaryPracticeThreshold: int;
+    summaryPracticeHighDesc: string;
+    summaryPracticeLowDesc: string;
+}
+
+table clz_Torappu_RL02DifficultyExt {
+    modeDifficulty: enum__Torappu_RoguelikeTopicMode;
+    grade: int;
+    buffDesc: [string];
+}
+
+table clz_Torappu_RL02CustomizeData {
+    developments: [dict__string__clz_Torappu_RL02Development];
+    developmentTokens: [dict__string__clz_Torappu_RoguelikeTopicDevToken];
+    developmentRawTextGroup: [clz_Torappu_RL02DevRawTextBuffGroup];
+    developmentLines: [clz_Torappu_RL02DevelopmentLine];
+    endingText: clz_Torappu_RL02EndingText;
+    difficulties: [clz_Torappu_RL02DifficultyExt];
+}
+
+enum enum__Torappu_RL03DevelopmentNodeType : int {
+    NONE = 0,
+    NORMAL = 1,
+    KEY = 2,
+    DIFFICULTY = 3,
+}
+
+enum enum__Torappu_RL03DevelopmentEffectType : int {
+    BUFF = 0,
+    RAW_TEXT_EFFECT = 1,
+    RAW_TEXT_BAND = 2,
+}
+
+table clz_Torappu_RL03Development {
+    buffId: string;
+    nodeType: enum__Torappu_RL03DevelopmentNodeType;
+    frontNodeId: [string];
+    nextNodeId: [string];
+    positionRow: int;
+    positionOrder: int;
+    tokenCost: int;
+    buffName: string;
+    buffIconId: string;
+    effectType: enum__Torappu_RL03DevelopmentEffectType;
+    rawDesc: [string];
+    buffDisplayInfo: [clz_Torappu_RoguelikeTopicDisplayItem];
+    groupId: string;
+    enrollId: string;
+}
+
+table dict__string__clz_Torappu_RL03Development {
+    key: string(key);
+    value: clz_Torappu_RL03Development;
+}
+
+table clz_Torappu_RL03DevRawTextBuffGroup {
+    nodeIdList: [string];
+    useLevelMark: bool;
+    groupIconId: string;
+    sortId: int;
+}
+
+table clz_Torappu_RL03DevDifficultyNodePairInfo {
+    frontNode: string;
+    nextNode: string;
+}
+
+table clz_Torappu_RL03DevDifficultyNodeInfo {
+    buffId: string;
+    nodeMap: [clz_Torappu_RL03DevDifficultyNodePairInfo];
+    enableGrade: int;
+}
+
+table dict__string__clz_Torappu_RL03DevDifficultyNodeInfo {
+    key: string(key);
+    value: clz_Torappu_RL03DevDifficultyNodeInfo;
+}
+
+table clz_Torappu_RL03EndingText {
+    summaryGetTotem: string;
+    summaryDemoPointUp: string;
+    summaryDemoPointDown: string;
+    summaryDemoGradeUp: string;
+    summaryDemoGradeDown: string;
+    summaryVisionPointUp: string;
+    summaryVisionPointDown: string;
+    summaryVisionGradeUp: string;
+    summaryVisionGradeDown: string;
+    summaryFightWin: string;
+    summaryFightFail: string;
+    summaryExchangeTotem: string;
+    summaryUseTotem: string;
+    summaryVisionGrade: string;
+    summaryActor: string;
+    summaryTop: string;
+    summaryZone: string;
+    summaryEnding: string;
+    summaryDifficultyZone: string;
+    summaryDifficultyEnding: string;
+    summaryMode: string;
+    summaryGroup: string;
+    summarySupport: string;
+    summaryNormalRecruit: string;
+    summaryDirectRecruit: string;
+    summaryFriendRecruit: string;
+    summaryFreeRecruit: string;
+    summaryMonthRecruit: string;
+    summaryUpgrade: string;
+    summaryCompleteEnding: string;
+    summaryEachZone: string;
+    summaryMeetSpZone: string;
+    summaryPerfectBattle: string;
+    summaryMeetBattle: string;
+    summaryMeetEvent: string;
+    summaryMeetShop: string;
+    summaryMeetTreasure: string;
+    summaryMeetSecretpath: string;
+    summaryExchangeRelic: string;
+    summaryMeetTrade: string;
+    summaryBuy: string;
+    summaryBuyWithPriceId: string;
+    summaryInvest: string;
+    summaryGet: string;
+    summaryRelic: string;
+    summarySafeHouse: string;
+    summaryFailEnd: string;
+    summaryStockRecruitTicket: string;
+    summaryDuelWin: string;
+    summaryDuelTie: string;
+    summaryDuelLose: string;
+    summaryExpeditionGo: string;
+    summaryExpeditionBack: string;
+}
+
+table clz_Torappu_RL03DifficultyExt {
+    modeDifficulty: enum__Torappu_RoguelikeTopicMode;
+    grade: int;
+    totemProb: float;
+    relicDevLevel: string;
+    buffs: [string];
+    buffDesc: [string];
+}
+
+table clz_Torappu_RL03CustomizeData {
+    developments: [dict__string__clz_Torappu_RL03Development];
+    developmentsTokens: [dict__string__clz_Torappu_RoguelikeTopicDevToken];
+    developmentRawTextGroup: [clz_Torappu_RL03DevRawTextBuffGroup];
+    developmentsDifficultyNodeInfos: [dict__string__clz_Torappu_RL03DevDifficultyNodeInfo];
+    endingText: clz_Torappu_RL03EndingText;
+    difficulties: [clz_Torappu_RL03DifficultyExt];
+}
+
+enum enum__Torappu_RoguelikeCommonDevelopmentNodeType : int {
+    NONE = 0,
+    NORMAL = 1,
+    KEY = 2,
+    DIFFICULTY = 3,
+}
+
+enum enum__Torappu_RoguelikeCommonDevelopmentEffectType : int {
+    BUFF = 0,
+    RAW_TEXT_EFFECT = 1,
+    RAW_TEXT_BAND = 2,
+}
+
+table clz_Torappu_RoguelikeCommonDevelopment {
+    buffId: string;
+    nodeType: enum__Torappu_RoguelikeCommonDevelopmentNodeType;
+    frontNodeId: [string];
+    nextNodeId: [string];
+    positionRow: int;
+    positionOrder: int;
+    tokenCost: int;
+    buffName: string;
+    activeIconId: string;
+    inactiveIconId: string;
+    bottomIconId: string;
+    effectType: enum__Torappu_RoguelikeCommonDevelopmentEffectType;
+    rawDesc: [string];
+    buffDisplayInfo: [clz_Torappu_RoguelikeTopicDisplayItem];
+    groupId: string;
+    enrollId: string;
+}
+
+table dict__string__clz_Torappu_RoguelikeCommonDevelopment {
+    key: string(key);
+    value: clz_Torappu_RoguelikeCommonDevelopment;
+}
+
+table clz_Torappu_RoguelikeCommonDevRawTextBuffGroup {
+    nodeIdList: [string];
+    groupIconId: string;
+    sortId: int;
+}
+
+table clz_Torappu_RoguelikeCommonDevDifficultyNodePairInfo {
+    frontNodes: [string];
+    nextNode: string;
+}
+
+table clz_Torappu_RoguelikeCommonDevDifficultyNodeInfo {
+    buffId: string;
+    nodeMap: [clz_Torappu_RoguelikeCommonDevDifficultyNodePairInfo];
+    enableGrade: int;
+    enableDesc: string;
+    lightId: string;
+    decoId: string;
+}
+
+table dict__string__clz_Torappu_RoguelikeCommonDevDifficultyNodeInfo {
+    key: string(key);
+    value: clz_Torappu_RoguelikeCommonDevDifficultyNodeInfo;
+}
+
+table clz_Torappu_RoguelikeCommonDevelopmentData {
+    developments: [dict__string__clz_Torappu_RoguelikeCommonDevelopment];
+    developmentsTokens: [dict__string__clz_Torappu_RoguelikeTopicDevToken];
+    developmentRawTextGroup: [clz_Torappu_RoguelikeCommonDevRawTextBuffGroup];
+    developmentsDifficultyNodeInfos: [dict__string__clz_Torappu_RoguelikeCommonDevDifficultyNodeInfo];
+}
+
+table clz_Torappu_RL04DifficultyExt {
+    modeDifficulty: enum__Torappu_RoguelikeTopicMode;
+    grade: int;
+    leftDisasterDesc: string;
+    leftOverweightDesc: string;
+    relicDevLevel: string;
+    weightStatusLimitDesc: string;
+    buffs: [string];
+    buffDesc: [string];
+}
+
+table clz_Torappu_RL04EndingText {
+    summaryGetFragment: string;
+    summaryUseIdea: string;
+    summaryUseFood: string;
+    summaryDropFragment: string;
+    summaryMeetDisaster: string;
+    summaryLeaveDisaster: string;
+    summaryEnterAlchemy: string;
+    summaryAlchemyOthers: string;
+    summaryAlchemyFragment: string;
+    summaryWeightOverweight: string;
+    summaryWeightLimit: string;
+    summaryWeightSafe: string;
+    summaryPermUpgrade: string;
+    summaryTempUpgrade: string;
+    summarySellFragment: string;
+    summaryActor: string;
+    summaryTop: string;
+    summaryZone: string;
+    summaryEnding: string;
+    summaryDifficultyZone: string;
+    summaryDifficultyEnding: string;
+    summaryMode: string;
+    summarySupport: string;
+    summaryGroup: string;
+    summaryNormalRecruit: string;
+    summaryDirectRecruit: string;
+    summaryFriendRecruit: string;
+    summaryFreeRecruit: string;
+    summaryMonthRecruit: string;
+    summaryUpgrade: string;
+    summaryCompleteEnding: string;
+    summaryEachZone: string;
+    summaryMeetSpZone: string;
+    summaryPerfectBattle: string;
+    summaryMeetBattle: string;
+    summaryMeetEvent: string;
+    summaryMeetShop: string;
+    summaryMeetTreasure: string;
+    summaryMeetSecretpath: string;
+    summaryExchangeRelic: string;
+    summaryMeetTrade: string;
+    summaryBuy: string;
+    summaryBuyWithPriceId: string;
+    summaryInvest: string;
+    summaryGet: string;
+    summaryRelic: string;
+    summarySafeHouse: string;
+    summaryFailEnd: string;
+    summaryDuelWin: string;
+    summaryDuelTie: string;
+    summaryDuelLose: string;
+    summaryStockRecruitTicket: string;
+    summaryExpeditionGo: string;
+    summaryExpeditionBack: string;
+}
+
+table clz_Torappu_RL04CustomizeData {
+    commonDevelopment: clz_Torappu_RoguelikeCommonDevelopmentData;
+    difficulties: [clz_Torappu_RL04DifficultyExt];
+    endingText: clz_Torappu_RL04EndingText;
+}
+
+table clz_Torappu_RL05DifficultyExt {
+    modeDifficulty: enum__Torappu_RoguelikeTopicMode;
+    grade: int;
+    buffs: [string];
+    buffDesc: [string];
+    leftWrathDesc: string;
+    relicDevLevel: string;
+    gildProbDisplay: string;
+    skyStepDescription: string;
+}
+
+table clz_Torappu_RL05EndingText {
+    summaryGetCopper: string;
+    summaryLostCopper: string;
+    summaryDrawCopper: string;
+    summaryCopperResultGood: string;
+    summaryCopperResultBad: string;
+    summaryCopperResultNormal: string;
+    summaryCopperCheckSuccess: string;
+    summaryCopperCheckFail: string;
+    summaryCopperCheckNormal: string;
+    summaryMeetWrath: string;
+    summaryExpeditionGoEndingFour: string;
+    summaryExpeditionBackEndingFour: string;
+    summaryExpeditionBackCandle: string;
+    summaryExpeditionGoEnding: string;
+    summaryExpeditionBackEnding: string;
+    summaryHoldCandle: string;
+    summaryHoldCandleRecruit: string;
+    summaryHoldCandleUpgrade: string;
+    summaryExpeditionEndingFourToFive: string;
+    summaryExchangeSpZoneGet: string;
+    summaryMeetShopSpZone: string;
+    summaryBattleFailSpZone: string;
+    summaryMeetEventLock: string;
+    summaryTreasureSpZone: string;
+    summaryMeetExchangeSpZone: string;
+    summaryMeetTradeSpZone: string;
+    summaryActor: string;
+    summaryTop: string;
+    summaryZone: string;
+    summaryEnding: string;
+    summaryDifficultyZone: string;
+    summaryDifficultyEnding: string;
+    summaryMode: string;
+    summarySupport: string;
+    summaryGroup: string;
+    summaryNormalRecruit: string;
+    summaryDirectRecruit: string;
+    summaryFriendRecruit: string;
+    summaryFreeRecruit: string;
+    summaryMonthRecruit: string;
+    summaryUpgrade: string;
+    summaryCompleteEnding: string;
+    summaryEachZone: string;
+    summaryMeetSpZone: string;
+    summaryPerfectBattle: string;
+    summaryMeetBattle: string;
+    summaryMeetEvent: string;
+    summaryMeetShop: string;
+    summaryMeetTreasure: string;
+    summaryMeetSecretpath: string;
+    summaryExchangeRelic: string;
+    summaryMeetTrade: string;
+    summaryBuy: string;
+    summaryBuyWithPriceId: string;
+    summaryInvest: string;
+    summaryGet: string;
+    summaryRelic: string;
+    summarySafeHouse: string;
+    summaryFailEnd: string;
+    summaryStockRecruitTicket: string;
+    summaryDuelWin: string;
+    summaryDuelTie: string;
+    summaryDuelLose: string;
+    summaryExpeditionGo: string;
+    summaryExpeditionBack: string;
+}
+
+table clz_Torappu_RL05CustomizeData {
+    commonDevelopment: clz_Torappu_RoguelikeCommonDevelopmentData;
+    difficulties: [clz_Torappu_RL05DifficultyExt];
+    specialShopDialog: clz_Torappu_RoguelikeGameShopDialogData;
+    endingText: clz_Torappu_RL05EndingText;
+}
+
+table clz_Torappu_RoguelikeTopicCustomizeData {
+    rogue_1: clz_Torappu_RL01CustomizeData;
+    rogue_2: clz_Torappu_RL02CustomizeData;
+    rogue_3: clz_Torappu_RL03CustomizeData;
+    rogue_4: clz_Torappu_RL04CustomizeData;
+    rogue_5: clz_Torappu_RL05CustomizeData;
+}
+
+table clz_Torappu_RoguelikeTopicTable {
+    topics: [dict__string__clz_Torappu_RoguelikeTopicBasicData];
+    constant: clz_Torappu_RoguelikeTopicConst;
+    details: [dict__string__clz_Torappu_RoguelikeTopicDetail];
+    modules: [dict__string__clz_Torappu_RoguelikeModule];
+    customizeData: clz_Torappu_RoguelikeTopicCustomizeData;
+}
+
+root_type clz_Torappu_RoguelikeTopicTable;

@@ -1,0 +1,161 @@
+// This file is auto-generated, see https://github.com/MooncellWiki/OpenArknightsFBS for details.
+table clz_Torappu_Undefinable_1_System_String_ {
+    m_defined: bool;
+    m_value: string;
+}
+
+table clz_Torappu_Undefinable_1_System_Int32_ {
+    m_defined: bool;
+    m_value: int;
+}
+
+table clz_Torappu_Undefinable_1_System_Single_ {
+    m_defined: bool;
+    m_value: float;
+}
+
+table clz_Torappu_Undefinable_1_System_Boolean_ {
+    m_defined: bool;
+    m_value: bool;
+}
+
+table clz_Torappu_EnemyDatabase_AttributesData {
+    maxHp: clz_Torappu_Undefinable_1_System_Int32_;
+    atk: clz_Torappu_Undefinable_1_System_Int32_;
+    def: clz_Torappu_Undefinable_1_System_Int32_;
+    magicResistance: clz_Torappu_Undefinable_1_System_Single_;
+    cost: clz_Torappu_Undefinable_1_System_Int32_;
+    blockCnt: clz_Torappu_Undefinable_1_System_Int32_;
+    moveSpeed: clz_Torappu_Undefinable_1_System_Single_;
+    attackSpeed: clz_Torappu_Undefinable_1_System_Single_;
+    baseAttackTime: clz_Torappu_Undefinable_1_System_Single_;
+    respawnTime: clz_Torappu_Undefinable_1_System_Int32_;
+    hpRecoveryPerSec: clz_Torappu_Undefinable_1_System_Single_;
+    spRecoveryPerSec: clz_Torappu_Undefinable_1_System_Single_;
+    maxDeployCount: clz_Torappu_Undefinable_1_System_Int32_;
+    massLevel: clz_Torappu_Undefinable_1_System_Int32_;
+    baseForceLevel: clz_Torappu_Undefinable_1_System_Int32_;
+    tauntLevel: clz_Torappu_Undefinable_1_System_Int32_;
+    epDamageResistance: clz_Torappu_Undefinable_1_System_Single_;
+    epResistance: clz_Torappu_Undefinable_1_System_Single_;
+    damageHitratePhysical: clz_Torappu_Undefinable_1_System_Single_;
+    damageHitrateMagical: clz_Torappu_Undefinable_1_System_Single_;
+    epBreakRecoverSpeed: clz_Torappu_Undefinable_1_System_Single_;
+    stunImmune: clz_Torappu_Undefinable_1_System_Boolean_;
+    silenceImmune: clz_Torappu_Undefinable_1_System_Boolean_;
+    sleepImmune: clz_Torappu_Undefinable_1_System_Boolean_;
+    frozenImmune: clz_Torappu_Undefinable_1_System_Boolean_;
+    levitateImmune: clz_Torappu_Undefinable_1_System_Boolean_;
+    disarmedCombatImmune: clz_Torappu_Undefinable_1_System_Boolean_;
+    fearedImmune: clz_Torappu_Undefinable_1_System_Boolean_;
+    palsyImmune: clz_Torappu_Undefinable_1_System_Boolean_;
+    attractImmune: clz_Torappu_Undefinable_1_System_Boolean_;
+    teleportImmune: clz_Torappu_Undefinable_1_System_Boolean_;
+    groundBoundImmune: clz_Torappu_Undefinable_1_System_Boolean_;
+}
+
+enum enum__Torappu_SourceApplyWay : int {
+    NONE = 0,
+    MELEE = 1,
+    RANGED = 2,
+    ALL = 3,
+}
+
+table clz_Torappu_Undefinable_1_Torappu_SourceApplyWay_ {
+    m_defined: bool;
+    m_value: enum__Torappu_SourceApplyWay;
+}
+
+enum enum__Torappu_MotionMode : int {
+    WALK = 0,
+    FLY = 1,
+    E_NUM = 2,
+}
+
+table clz_Torappu_Undefinable_1_Torappu_MotionMode_ {
+    m_defined: bool;
+    m_value: enum__Torappu_MotionMode;
+}
+
+table clz_Torappu_Undefinable_1_System_String___ {
+    m_defined: bool;
+    m_value: [string];
+}
+
+enum enum__Torappu_EnemyLevelType : int {
+    NORMAL = 0,
+    ELITE = 1,
+    BOSS = 2,
+    E_NUM = 3,
+}
+
+table clz_Torappu_Undefinable_1_Torappu_EnemyLevelType_ {
+    m_defined: bool;
+    m_value: enum__Torappu_EnemyLevelType;
+}
+
+table clz_Torappu_Blackboard_DataPair {
+    key: string;
+    value: float;
+    valueStr: string;
+}
+
+table clz_Torappu_LevelData_EnemyData_ESkillData {
+    prefabKey: string;
+    priority: int;
+    cooldown: float;
+    initCooldown: float;
+    spCost: int;
+    blackboard: [clz_Torappu_Blackboard_DataPair];
+}
+
+enum enum__Torappu_SpType : int {
+    NONE = 0,
+    INCREASE_WITH_TIME = 1,
+    INCREASE_WHEN_ATTACK = 2,
+    INCREASE_WHEN_TAKEN_DAMAGE = 4,
+    ATTACK_OR_DAMAGE = 6,
+    ALL = 7,
+}
+
+table clz_Torappu_LevelData_EnemyData_ESpData {
+    spType: enum__Torappu_SpType;
+    maxSp: int;
+    initSp: int;
+    increment: float;
+}
+
+table clz_Torappu_EnemyDatabase_EnemyData {
+    name: clz_Torappu_Undefinable_1_System_String_;
+    description: clz_Torappu_Undefinable_1_System_String_;
+    prefabKey: clz_Torappu_Undefinable_1_System_String_;
+    attributes: clz_Torappu_EnemyDatabase_AttributesData;
+    applyWay: clz_Torappu_Undefinable_1_Torappu_SourceApplyWay_;
+    motion: clz_Torappu_Undefinable_1_Torappu_MotionMode_;
+    enemyTags: clz_Torappu_Undefinable_1_System_String___;
+    lifePointReduce: clz_Torappu_Undefinable_1_System_Int32_;
+    levelType: clz_Torappu_Undefinable_1_Torappu_EnemyLevelType_;
+    rangeRadius: clz_Torappu_Undefinable_1_System_Single_;
+    numOfExtraDrops: clz_Torappu_Undefinable_1_System_Int32_;
+    viewRadius: clz_Torappu_Undefinable_1_System_Single_;
+    notCountInTotal: clz_Torappu_Undefinable_1_System_Boolean_;
+    talentBlackboard: [clz_Torappu_Blackboard_DataPair];
+    skills: [clz_Torappu_LevelData_EnemyData_ESkillData];
+    spData: clz_Torappu_LevelData_EnemyData_ESpData;
+}
+
+table clz_Torappu_EnemyDatabase_EnemyLevel {
+    level: int;
+    enemyData: clz_Torappu_EnemyDatabase_EnemyData;
+}
+
+table kvp__string__list_clz_Torappu_EnemyDatabase_EnemyLevel {
+    Key: string(key);
+    Value: [clz_Torappu_EnemyDatabase_EnemyLevel];
+}
+
+table clz_Torappu_EnemyDatabase {
+    enemies: [kvp__string__list_clz_Torappu_EnemyDatabase_EnemyLevel];
+}
+
+root_type clz_Torappu_EnemyDatabase;
