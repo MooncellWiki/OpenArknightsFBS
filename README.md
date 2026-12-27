@@ -12,7 +12,7 @@
 | TW | [regions/TW/FBS](regions/TW/FBS) | 37.7.41 | 56 | 本仓库 `6121fa9`，2.7.41 |
 | KR、JP、EN | [regions/Yostar/FBS](regions/Yostar/FBS) | 38.7.61 | 57 | 本仓库 `fdeb291`，2.7.61 |
 
-TW 和 Yostar 使用经过实际资源校验的历史结构快照。四服已分别用 Torappu 对整套 gamedata 执行解码验证。客户端版本号不表示区服之间的结构兼容性。
+`sourceCommit` 记录区服结构的基础版本。Yostar 在 `fdeb291` 的基础上，按韩、日、英服客户端的类型声明补齐了 `skin_table.fbs` 中的 `SpDynIllustInfo.spDynEntranceId`。五服均已对照各自的 Windows 客户端结构，并用 Torappu 验证了 Android 版整套 gamedata 的解码结果。客户端版本号不表示区服之间的结构兼容性。
 
 `tableHashes` 的键是资源索引里的表路径前缀，值是六位类型标识。二者拼接后应在 `assetToBundleList` 中找到同名资源。例如英文服的 `gamedata/excel/item_table` 加 `601a65` 对应 `gamedata/excel/item_table601a65`。用 `item_table.fbs` 解析，输出文件名不带类型标识。关卡与烘焙数据按加载器的固定规则选择 Schema。
 
